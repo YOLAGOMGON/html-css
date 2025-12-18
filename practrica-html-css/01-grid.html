@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 1: CSS Grid</title>
+    <link rel="stylesheet" href="estilos/gridestilos.css">
+</head>
+<body>
+    <!-- 
+        LECCIÓN 1: CSS GRID
+        
+        CSS Grid es un sistema de diseño bidimensional que permite crear
+        layouts complejos dividiendo el espacio en filas y columnas.
+        
+        CONCEPTOS PRINCIPALES:
+        - display: grid - Activa el modo Grid
+        - grid-template-columns - Define las columnas
+        - grid-template-rows - Define las filas
+        - gap - Espacio entre elementos
+        - grid-column - Controla cuántas columnas ocupa un elemento
+        - grid-row - Controla cuántas filas ocupa un elemento
+    -->
+    
+    <header>
+        <h1>Lección 1: CSS Grid</h1>
+        <p>Aprende a crear layouts con CSS Grid</p>
+        <nav>
+            <a href="index.html">← Volver al índice</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="explicacion">
+            <!-- 
+                <section>: Agrupa contenido relacionado
+                class="explicacion": Permite aplicar estilos específicos a esta sección
+            -->
+            <h2>¿Qué es CSS Grid?</h2>
+            <p>
+                CSS Grid es un sistema de diseño que permite crear layouts complejos
+                dividiendo el espacio en una cuadrícula (grid) de filas y columnas.
+                Es especialmente útil para crear diseños de dos dimensiones.
+            </p>
+        </section>
+
+        <!-- 
+            Ejemplo 1: Grid Básico
+            Un contenedor con 3 columnas iguales
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 1: Grid Básico (3 columnas iguales)</h2>
+            <div class="grid-basico">
+                <!-- 
+                    <div>: Contenedor genérico sin significado semántico
+                    Se usa para agrupar elementos y aplicar estilos
+                -->
+                <div class="item">Item 1</div>
+                <div class="item">Item 2</div>
+                <div class="item">Item 3</div>
+                <div class="item">Item 4</div>
+                <div class="item">Item 5</div>
+                <div class="item">Item 6</div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 2: Grid con Tamaños Diferentes
+            Columnas con diferentes anchos
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 2: Grid con Columnas de Diferente Tamaño</h2>
+            <div class="grid-tamaños">
+                <div class="item">Columna 1 (1fr)</div>
+                <div class="item">Columna 2 (2fr)</div>
+                <div class="item">Columna 3 (1fr)</div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 3: Grid con Gap
+            Espaciado entre elementos
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 3: Grid con Espaciado (gap)</h2>
+            <div class="grid-gap">
+                <div class="item">Item 1</div>
+                <div class="item">Item 2</div>
+                <div class="item">Item 3</div>
+                <div class="item">Item 4</div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 4: Grid con Elementos que Ocupan Múltiples Celdas
+            Usando grid-column y grid-row
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 4: Elementos que Ocupan Múltiples Celdas</h2>
+            <div class="grid-multiples">
+                <div class="item item-grande">Item Grande (2 columnas x 2 filas)</div>
+                <div class="item">Item 2</div>
+                <div class="item">Item 3</div>
+                <div class="item">Item 4</div>
+                <div class="item">Item 5</div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 5: Grid Responsive
+            Se adapta al tamaño de la pantalla
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 5: Grid Responsive</h2>
+            <div class="grid-responsive">
+                <div class="item">Item 1</div>
+                <div class="item">Item 2</div>
+                <div class="item">Item 3</div>
+                <div class="item">Item 4</div>
+                <div class="item">Item 5</div>
+                <div class="item">Item 6</div>
+            </div>
+        </section>
+
+        <section class="resumen">
+            <h2>Resumen de Propiedades Grid</h2>
+            <ul>
+                <!-- 
+                    <ul>: Lista desordenada
+                    <li>: Elemento de lista
+                -->
+                <li><strong>display: grid</strong> - Activa el modo Grid</li>
+                <li><strong>grid-template-columns</strong> - Define las columnas</li>
+                <li><strong>grid-template-rows</strong> - Define las filas</li>
+                <li><strong>gap</strong> - Espacio entre elementos</li>
+                <li><strong>grid-column</strong> - Controla el ancho del elemento</li>
+                <li><strong>grid-row</strong> - Controla la altura del elemento</li>
+                <li><strong>fr</strong> - Unidad de medida flexible (fraction)</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Lección 1 de 9 - CSS Grid</p>
+    </footer>
+</body>
+</html>
+

@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- 
+        ============================================
+        META TAGS Y CONFIGURACIÓN BÁSICA
+        ============================================
+    -->
+    <meta charset="UTF-8">
+    <!-- 
+        charset="UTF-8": Codificación de caracteres
+        Permite usar acentos y caracteres especiales
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 
+        viewport: Esencial para diseño responsive
+        width=device-width: Ancho igual al dispositivo
+        initial-scale=1.0: Sin zoom inicial
+    -->
+    <meta name="description" content="Template Freelancer - Portfolio profesional con Bootstrap 5">
+    <!-- 
+        description: Descripción para SEO y redes sociales
+    -->
+    <meta name="author" content="Tu Nombre">
+    <!-- 
+        author: Autor del sitio
+    -->
+    <title>Freelancer - Template Bootstrap 5</title>
+    <!-- 
+        title: Título que aparece en la pestaña del navegador
+    -->
+    
+    <!-- 
+        ============================================
+        BOOTSTRAP 5 CDN
+        ============================================
+        Integramos Bootstrap 5 vía CDN para desarrollo rápido
+        En producción, considera descargarlo localmente
+    -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 
+        href: URL del CSS de Bootstrap 5.3.0
+        rel="stylesheet": Indica que es una hoja de estilos
+    -->
+    
+    <!-- 
+        Font Awesome para iconos
+        El template Freelancer usa iconos de Font Awesome
+    -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 
+        Font Awesome: Librería de iconos vectoriales
+        Usaremos iconos para servicios y redes sociales
+    -->
+    
+    <!-- 
+        Google Fonts - Montserrat (tipografía del template)
+    -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <!-- 
+        Montserrat: Fuente sans-serif moderna
+        Usada en el template original de Freelancer
+    -->
+    
+    <!-- 
+        CSS PERSONALIZADO
+        Se carga después de Bootstrap para poder sobrescribir estilos
+    -->
+    <link rel="stylesheet" href="css/custom.css">
+    <!-- 
+        custom.css: Nuestros estilos personalizados
+        Se carga al final para tener prioridad sobre Bootstrap
+    -->
+</head>
+<body id="page-top">
+    <!-- 
+        id="page-top": ID para smooth scroll al inicio
+        Usado por el enlace "Subir" en el footer
+    -->
+    
+    <!-- 
+        ============================================
+        NAVBAR - BARRA DE NAVEGACIÓN FIJA
+        ============================================
+        La navbar es fija (fixed-top) y tiene smooth scroll
+    -->
+    <nav class="navbar navbar-expand-lg bg-dark navbar-dark fixed-top" id="mainNav">
+        <!-- 
+            Clases de Bootstrap:
+            - navbar: Componente base de navbar
+            - navbar-expand-lg: Se expande en pantallas grandes (≥992px)
+            - bg-dark: Fondo oscuro
+            - navbar-dark: Texto claro para contraste
+            - fixed-top: Fija en la parte superior al hacer scroll
+            - id="mainNav": ID para referencias JavaScript (smooth scroll)
+        -->
+        <div class="container">
+            <!-- 
+                container: Contenedor con ancho máximo y centrado
+                Bootstrap limita el ancho y centra el contenido
+            -->
+            <a class="navbar-brand" href="#page-top">Freelancer</a>
+            <!-- 
+                navbar-brand: Logo o nombre del sitio
+                href="#page-top": Enlace al inicio (smooth scroll)
+            -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" 
+                    aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                <!-- 
+                    navbar-toggler: Botón hamburguesa para móviles
+                    data-bs-toggle="collapse": Activa el colapso (Bootstrap 5)
+                    data-bs-target="#navbarResponsive": Apunta al menú colapsable
+                    aria-*: Atributos para accesibilidad
+                -->
+                <span class="navbar-toggler-icon"></span>
+                <!-- 
+                    navbar-toggler-icon: Icono de hamburguesa
+                -->
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <!-- 
+                    collapse navbar-collapse: Menú colapsable
+                    En móviles se oculta, en desktop se muestra
+                -->
+                <ul class="navbar-nav ms-auto">
+                    <!-- 
+                        navbar-nav: Lista de navegación
+                        ms-auto: Margin start auto (empuja a la derecha)
+                    -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="#portfolio">Portfolio</a>
+                        <!-- 
+                            nav-link: Enlace de navegación
+                            href="#portfolio": Enlace a sección con ID "portfolio"
+                            Smooth scroll funcionará con JavaScript
+                        -->
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Sobre Mí</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 
+        ============================================
+        HERO SECTION - SECCIÓN PRINCIPAL
+        ============================================
+        Banner principal con título, subtítulo y CTA
+    -->
+    <header class="masthead bg-primary text-white text-center">
+        <!-- 
+            Clases:
+            - masthead: Clase personalizada para el hero
+            - bg-primary: Fondo con color primario (definido en custom.css)
+            - text-white: Texto blanco
+            - text-center: Texto centrado
+        -->
+        <div class="container d-flex flex-column align-items-center">
+            <!-- 
+                d-flex: Display flexbox
+                flex-column: Columna vertical
+                align-items-center: Centra horizontalmente
+            -->
+            <!-- Avatar o imagen de perfil -->
+            <img class="masthead-avatar mb-5" src="https://via.placeholder.com/200x200" alt="Avatar">
+            <!-- 
+                masthead-avatar: Clase personalizada para el avatar
+                mb-5: Margin bottom 5 (espaciado grande de Bootstrap)
+                src: URL de la imagen (reemplazar con imagen real)
+                alt: Texto alternativo para accesibilidad
+            -->
+            
+            <!-- Título principal -->
+            <h1 class="masthead-heading text-uppercase mb-0">Freelancer</h1>
+            <!-- 
+                masthead-heading: Clase personalizada para el título
+                text-uppercase: Convierte a mayúsculas
+                mb-0: Sin margin bottom
+            -->
+            
+            <!-- Separador con icono -->
+            <div class="divider-custom">
+                <!-- 
+                    divider-custom: Separador personalizado
+                -->
+                <div class="divider-custom-line"></div>
+                <div class="divider-custom-icon">
+                    <i class="fas fa-star"></i>
+                    <!-- 
+                        fas fa-star: Icono de estrella de Font Awesome
+                    -->
+                </div>
+                <div class="divider-custom-line"></div>
+            </div>
+            
+            <!-- Subtítulo -->
+            <p class="masthead-subheading font-weight-light mb-0">
+                Desarrollador Web - Diseñador Gráfico - Artista
+            </p>
+            <!-- 
+                masthead-subheading: Subtítulo
+                font-weight-light: Peso de fuente ligero
+            -->
+        </div>
+    </header>
+
+    <!-- 
+        ============================================
+        SECCIÓN PORTFOLIO
+        ============================================
+        Grid de proyectos con cards y overlays
+    -->
+    <section class="page-section portfolio" id="portfolio">
+        <!-- 
+            page-section: Clase base para secciones
+            portfolio: Clase específica para portfolio
+            id="portfolio": ID para navegación y smooth scroll
+        -->
+        <div class="container">
+            <!-- Título de sección -->
+            <h2 class="page-section-heading text-center text-uppercase text-secondary mb-0">Portfolio</h2>
+            <!-- 
+                page-section-heading: Título de sección
+                text-center: Centrado
+                text-uppercase: Mayúsculas
+                text-secondary: Color secundario
+                mb-0: Sin margin bottom
+            -->
+            
+            <!-- Separador -->
+            <div class="divider-custom">
+                <div class="divider-custom-line"></div>
+                <div class="divider-custom-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="divider-custom-line"></div>
+            </div>
+            
+            <!-- Grid de proyectos -->
+            <div class="row g-0">
+                <!-- 
+                    row: Fila del grid de Bootstrap
+                    g-0: Gap 0 (sin espacio entre columnas)
+                -->
+                
+                <!-- Proyecto 1 -->
+                <div class="col-lg-4 col-sm-6">
+                    <!-- 
+                        col-lg-4: 4 de 12 columnas en pantallas grandes (33.33%)
+                        col-sm-6: 6 de 12 columnas en pantallas pequeñas (50%)
+                        En móviles: 12 columnas (100%) por defecto
+                    -->
+                    <div class="portfolio-item">
+                        <!-- 
+                            portfolio-item: Contenedor del proyecto
+                        -->
+                        <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal1">
+                            <!-- 
+                                portfolio-link: Enlace al modal
+                                data-bs-toggle="modal": Activa modal de Bootstrap 5
+                                href="#portfolioModal1": ID del modal
+                            -->
+                            <div class="portfolio-hover">
+                                <!-- 
+                                    portfolio-hover: Overlay que aparece al pasar el mouse
+                                -->
+                                <div class="portfolio-hover-content">
+                                    <i class="fas fa-plus fa-3x"></i>
+                                    <!-- 
+                                        Icono de plus grande
+                                    -->
+                                </div>
+                            </div>
+                            <img class="img-fluid" src="https://via.placeholder.com/400x300" alt="Proyecto 1">
+                            <!-- 
+                                img-fluid: Imagen responsive de Bootstrap
+                            -->
+                        </a>
+                        <div class="portfolio-caption">
+                            <!-- 
+                                portfolio-caption: Título y descripción del proyecto
+                            -->
+                            <div class="portfolio-caption-heading">Cabaña</div>
+                            <div class="portfolio-caption-subheading text-muted">Ilustración</div>
+                            <!-- 
+                                text-muted: Texto con color gris (Bootstrap)
+                            -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Proyecto 2 -->
+                <div class="col-lg-4 col-sm-6">
+                    <div class="portfolio-item">
+                        <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal2">
+                            <div class="portfolio-hover">
+                                <div class="portfolio-hover-content">
+                                    <i class="fas fa-plus fa-3x"></i>
+                                </div>
+                            </div>
+                            <img class="img-fluid" src="https://via.placeholder.com/400x300" alt="Proyecto 2">
+                        </a>
+                        <div class="portfolio-caption">
+                            <div class="portfolio-caption-heading">Caja de Cereales</div>
+                            <div class="portfolio-caption-subheading text-muted">Branding</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Proyecto 3 -->
+                <div class="col-lg-4 col-sm-6">
+                    <div class="portfolio-item">
+                        <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal3">
+                            <div class="portfolio-hover">
+                                <div class="portfolio-hover-content">
+                                    <i class="fas fa-plus fa-3x"></i>
+                                </div>
+                            </div>
+                            <img class="img-fluid" src="https://via.placeholder.com/400x300" alt="Proyecto 3">
+                        </a>
+                        <div class="portfolio-caption">
+                            <div class="portfolio-caption-heading">Taza</div>
+                            <div class="portfolio-caption-subheading text-muted">Diseño Web</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Proyecto 4 -->
+                <div class="col-lg-4 col-sm-6">
+                    <div class="portfolio-item">
+                        <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal4">
+                            <div class="portfolio-hover">
+                                <div class="portfolio-hover-content">
+                                    <i class="fas fa-plus fa-3x"></i>
+                                </div>
+                            </div>
+                            <img class="img-fluid" src="https://via.placeholder.com/400x300" alt="Proyecto 4">
+                        </a>
+                        <div class="portfolio-caption">
+                            <div class="portfolio-caption-heading">Pantalla</div>
+                            <div class="portfolio-caption-subheading text-muted">Fotografía</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Proyecto 5 -->
+                <div class="col-lg-4 col-sm-6">
+                    <div class="portfolio-item">
+                        <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal5">
+                            <div class="portfolio-hover">
+                                <div class="portfolio-hover-content">
+                                    <i class="fas fa-plus fa-3x"></i>
+                                </div>
+                            </div>
+                            <img class="img-fluid" src="https://via.placeholder.com/400x300" alt="Proyecto 5">
+                        </a>
+                        <div class="portfolio-caption">
+                            <div class="portfolio-caption-heading">Caja</div>
+                            <div class="portfolio-caption-subheading text-muted">Ilustración</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Proyecto 6 -->
+                <div class="col-lg-4 col-sm-6">
+                    <div class="portfolio-item">
+                        <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal6">
+                            <div class="portfolio-hover">
+                                <div class="portfolio-hover-content">
+                                    <i class="fas fa-plus fa-3x"></i>
+                                </div>
+                            </div>
+                            <img class="img-fluid" src="https://via.placeholder.com/400x300" alt="Proyecto 6">
+                        </a>
+                        <div class="portfolio-caption">
+                            <div class="portfolio-caption-heading">Cámara</div>
+                            <div class="portfolio-caption-subheading text-muted">Producto</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+        ============================================
+        SECCIÓN SOBRE MÍ
+        ============================================
+        Información personal con imagen circular
+    -->
+    <section class="page-section bg-primary text-white mb-0" id="about">
+        <!-- 
+            bg-primary: Fondo con color primario
+            text-white: Texto blanco
+            mb-0: Sin margin bottom
+        -->
+        <div class="container">
+            <h2 class="page-section-heading text-center text-uppercase text-white">Sobre Mí</h2>
+            <!-- 
+                text-white: Título en blanco (sobrescribe text-secondary)
+            -->
+            
+            <!-- Separador -->
+            <div class="divider-custom divider-light">
+                <!-- 
+                    divider-light: Variante clara del separador
+                -->
+                <div class="divider-custom-line"></div>
+                <div class="divider-custom-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="divider-custom-line"></div>
+            </div>
+            
+            <!-- Contenido -->
+            <div class="row">
+                <div class="col-lg-4 ms-auto">
+                    <!-- 
+                        col-lg-4: 4 columnas
+                        ms-auto: Margin start auto (empuja a la derecha)
+                    -->
+                    <p class="lead">
+                        Freelancer es un tema de Bootstrap de código abierto creado por Start Bootstrap.
+                        El tema incluye múltiples secciones de contenido, un portafolio y un formulario
+                        de contacto completamente funcional.
+                    </p>
+                    <!-- 
+                        lead: Clase de Bootstrap para texto destacado (más grande)
+                    -->
+                </div>
+                <div class="col-lg-4 me-auto">
+                    <!-- 
+                        me-auto: Margin end auto (empuja a la izquierda)
+                    -->
+                    <p class="lead">
+                        Puedes crear tu propio sitio personalizado usando este tema. El código fuente
+                        está disponible en GitHub. El tema es gratuito para uso personal y comercial.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Botón de descarga -->
+            <div class="text-center mt-4">
+                <!-- 
+                    text-center: Centra el contenido
+                    mt-4: Margin top 4
+                -->
+                <a class="btn btn-xl btn-outline-light" href="#!">
+                    <i class="fas fa-download me-2"></i>
+                    <!-- 
+                        me-2: Margin end 2 (espacio a la derecha del icono)
+                    -->
+                    Descargar Ahora
+                </a>
+                <!-- 
+                    btn-xl: Botón extra grande (clase personalizada)
+                    btn-outline-light: Botón con borde blanco y fondo transparente
+                -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+        ============================================
+        SECCIÓN CONTACTO
+        ============================================
+        Formulario de contacto con validación HTML5
+    -->
+    <section class="page-section" id="contact">
+        <div class="container">
+            <h2 class="page-section-heading text-center text-uppercase text-secondary mb-0">Contáctame</h2>
+            
+            <!-- Separador -->
+            <div class="divider-custom">
+                <div class="divider-custom-line"></div>
+                <div class="divider-custom-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="divider-custom-line"></div>
+            </div>
+            
+            <!-- Formulario -->
+            <div class="row justify-content-center">
+                <!-- 
+                    justify-content-center: Centra el contenido horizontalmente
+                -->
+                <div class="col-lg-8 col-xl-7">
+                    <!-- 
+                        col-lg-8: 8 columnas en pantallas grandes (66.67%)
+                        col-xl-7: 7 columnas en pantallas extra grandes
+                    -->
+                    <form id="contactForm" data-sb-form-api-token="API_TOKEN">
+                        <!-- 
+                            id="contactForm": ID para referencias JavaScript
+                            data-sb-form-api-token: Token para validación (opcional)
+                        -->
+                        
+                        <!-- Campo Nombre -->
+                        <div class="form-floating mb-3">
+                            <!-- 
+                                form-floating: Etiqueta flotante de Bootstrap 5
+                                mb-3: Margin bottom 3
+                            -->
+                            <input class="form-control" id="name" type="text" placeholder="Nombre" 
+                                   data-sb-validations="required" required>
+                            <!-- 
+                                form-control: Input estilizado de Bootstrap
+                                id="name": ID único
+                                type="text": Tipo de campo
+                                placeholder: Texto de ejemplo
+                                required: Campo obligatorio (validación HTML5)
+                            -->
+                            <label for="name">Nombre</label>
+                            <!-- 
+                                for="name": Asocia el label con el input
+                            -->
+                            <div class="invalid-feedback">
+                                <!-- 
+                                    invalid-feedback: Mensaje de error de Bootstrap
+                                -->
+                                Se requiere un nombre.
+                            </div>
+                        </div>
+                        
+                        <!-- Campo Email -->
+                        <div class="form-floating mb-3">
+                            <input class="form-control" id="email" type="email" placeholder="Email" 
+                                   data-sb-validations="required,email" required>
+                            <!-- 
+                                type="email": Valida formato de email
+                            -->
+                            <label for="email">Email</label>
+                            <div class="invalid-feedback">
+                                Se requiere un email válido.
+                            </div>
+                        </div>
+                        
+                        <!-- Campo Teléfono -->
+                        <div class="form-floating mb-3">
+                            <input class="form-control" id="phone" type="tel" placeholder="Teléfono" 
+                                   data-sb-validations="required" required>
+                            <!-- 
+                                type="tel": Optimizado para números de teléfono
+                            -->
+                            <label for="phone">Teléfono</label>
+                            <div class="invalid-feedback">
+                                Se requiere un teléfono.
+                            </div>
+                        </div>
+                        
+                        <!-- Campo Mensaje -->
+                        <div class="form-floating mb-3">
+                            <textarea class="form-control" id="message" type="text" 
+                                      placeholder="Mensaje" style="height: 10rem" 
+                                      data-sb-validations="required" required></textarea>
+                            <!-- 
+                                textarea: Campo de texto multilínea
+                                style="height: 10rem": Altura personalizada
+                            -->
+                            <label for="message">Mensaje</label>
+                            <div class="invalid-feedback">
+                                Se requiere un mensaje.
+                            </div>
+                        </div>
+                        
+                        <!-- Mensaje de éxito (oculto inicialmente) -->
+                        <div class="d-none" id="submitSuccessMessage">
+                            <!-- 
+                                d-none: Display none (oculto)
+                            -->
+                            <div class="text-center mb-3">
+                                <div class="fw-bolder">Formulario enviado exitosamente!</div>
+                                <!-- 
+                                    fw-bolder: Font weight bolder
+                                -->
+                                Para activar este formulario, registra tu cuenta en
+                                <a href="https://startbootstrap.com/solution/contact-forms">https://startbootstrap.com/solution/contact-forms</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Mensaje de error (oculto inicialmente) -->
+                        <div class="d-none" id="submitErrorMessage">
+                            <div class="text-center text-danger mb-3">
+                                Error al enviar el mensaje!
+                            </div>
+                        </div>
+                        
+                        <!-- Botón de envío -->
+                        <button class="btn btn-primary btn-xl disabled" id="submitButton" type="submit">
+                            <!-- 
+                                disabled: Deshabilitado inicialmente (se activa con JS)
+                            -->
+                            Enviar
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+        ============================================
+        FOOTER
+        ============================================
+        Información de copyright y redes sociales
+    -->
+    <footer class="footer text-center">
+        <div class="container">
+            <div class="row">
+                <!-- Ubicación -->
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <!-- 
+                        mb-5 mb-lg-0: Margin bottom 5 en móviles, 0 en pantallas grandes
+                    -->
+                    <h4 class="text-uppercase mb-4">Ubicación</h4>
+                    <p class="lead mb-0">
+                        2215 John Daniel Drive
+                        <br>
+                        Clark, MO 65243
+                    </p>
+                </div>
+                
+                <!-- Redes Sociales -->
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <h4 class="text-uppercase mb-4">Redes Sociales</h4>
+                    <a class="btn btn-outline-light btn-social mx-1" href="#!">
+                        <!-- 
+                            btn-social: Clase personalizada para botones sociales
+                            mx-1: Margin horizontal 1
+                        -->
+                        <i class="fab fa-fw fa-facebook-f"></i>
+                        <!-- 
+                            fab: Font Awesome Brands
+                            fa-fw: Fixed width (ancho fijo)
+                        -->
+                    </a>
+                    <a class="btn btn-outline-light btn-social mx-1" href="#!">
+                        <i class="fab fa-fw fa-twitter"></i>
+                    </a>
+                    <a class="btn btn-outline-light btn-social mx-1" href="#!">
+                        <i class="fab fa-fw fa-linkedin-in"></i>
+                    </a>
+                    <a class="btn btn-outline-light btn-social mx-1" href="#!">
+                        <i class="fab fa-fw fa-dribbble"></i>
+                    </a>
+                </div>
+                
+                <!-- Sobre Freelancer -->
+                <div class="col-lg-4">
+                    <h4 class="text-uppercase mb-4">Sobre Freelancer</h4>
+                    <p class="lead mb-0">
+                        Freelancer es un tema de Bootstrap de código abierto creado por
+                        <a href="https://startbootstrap.com">Start Bootstrap</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Copyright -->
+    <div class="copyright py-4 text-center text-white">
+        <!-- 
+            py-4: Padding vertical 4
+        -->
+        <div class="container">
+            <small>Copyright &copy; Tu Sitio Web 2025</small>
+        </div>
+    </div>
+
+    <!-- Botón "Subir" -->
+    <div class="scroll-to-top d-lg-none position-fixed">
+        <!-- 
+            d-lg-none: Oculto en pantallas grandes
+            position-fixed: Posición fija
+        -->
+        <a class="js-scroll-trigger" href="#page-top">
+            <i class="fa fa-angle-up"></i>
+        </a>
+    </div>
+
+    <!-- 
+        ============================================
+        MODALES DEL PORTFOLIO
+        ============================================
+        Modales de Bootstrap para mostrar detalles de proyectos
+    -->
+    
+    <!-- Modal 1 -->
+    <div class="portfolio-modal modal fade" id="portfolioModal1" tabindex="-1" aria-labelledby="portfolioModal1" aria-hidden="true">
+        <!-- 
+            modal fade: Modal con animación de desvanecimiento
+            id="portfolioModal1": ID único del modal
+            tabindex="-1": No accesible por tabulación
+            aria-labelledby: ID del elemento que lo describe
+            aria-hidden="true": Oculto para lectores de pantalla
+        -->
+        <div class="modal-dialog modal-xl">
+            <!-- 
+                modal-dialog: Contenedor del modal
+                modal-xl: Modal extra grande
+            -->
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <!-- 
+                        border-0: Sin borde
+                    -->
+                    <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <!-- 
+                        btn-close: Botón de cerrar de Bootstrap 5
+                        data-bs-dismiss="modal": Cierra el modal
+                    -->
+                </div>
+                <div class="modal-body text-center pb-5">
+                    <!-- 
+                        pb-5: Padding bottom 5
+                    -->
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Cabaña</h2>
+                                <div class="divider-custom">
+                                    <div class="divider-custom-line"></div>
+                                    <div class="divider-custom-icon">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="divider-custom-line"></div>
+                                </div>
+                                <img class="img-fluid rounded mb-5" src="https://via.placeholder.com/800x600" alt="Cabaña">
+                                <!-- 
+                                    rounded: Bordes redondeados
+                                -->
+                                <p class="mb-4">
+                                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia neque assumenda ipsam nihil, 
+                                    molestias magnam, recusandae quos quis inventore quisquam velit asperiores, vitae? Reprehenderit 
+                                    soluta, eos quod consequuntur itaque. Nam.
+                                </p>
+                                <button class="btn btn-primary" data-bs-dismiss="modal">
+                                    <i class="fas fa-times fa-fw"></i>
+                                    Cerrar Ventana
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modales 2-6 (estructura similar, solo cambia el contenido) -->
+    <!-- Por brevedad, incluyo solo uno más como ejemplo -->
+    
+    <!-- Modal 2 -->
+    <div class="portfolio-modal modal fade" id="portfolioModal2" tabindex="-1" aria-labelledby="portfolioModal2" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center pb-5">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Caja de Cereales</h2>
+                                <div class="divider-custom">
+                                    <div class="divider-custom-line"></div>
+                                    <div class="divider-custom-icon">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="divider-custom-line"></div>
+                                </div>
+                                <img class="img-fluid rounded mb-5" src="https://via.placeholder.com/800x600" alt="Caja de Cereales">
+                                <p class="mb-4">
+                                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia neque assumenda ipsam nihil, 
+                                    molestias magnam, recusandae quos quis inventore quisquam velit asperiores, vitae? Reprehenderit 
+                                    soluta, eos quod consequuntur itaque. Nam.
+                                </p>
+                                <button class="btn btn-primary" data-bs-dismiss="modal">
+                                    <i class="fas fa-times fa-fw"></i>
+                                    Cerrar Ventana
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3 -->
+    <div class="portfolio-modal modal fade" id="portfolioModal3" tabindex="-1" aria-labelledby="portfolioModal3" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center pb-5">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Taza</h2>
+                                <div class="divider-custom">
+                                    <div class="divider-custom-line"></div>
+                                    <div class="divider-custom-icon">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="divider-custom-line"></div>
+                                </div>
+                                <img class="img-fluid rounded mb-5" src="https://via.placeholder.com/800x600" alt="Taza">
+                                <p class="mb-4">
+                                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia neque assumenda ipsam nihil, 
+                                    molestias magnam, recusandae quos quis inventore quisquam velit asperiores, vitae? Reprehenderit 
+                                    soluta, eos quod consequuntur itaque. Nam.
+                                </p>
+                                <button class="btn btn-primary" data-bs-dismiss="modal">
+                                    <i class="fas fa-times fa-fw"></i>
+                                    Cerrar Ventana
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4 -->
+    <div class="portfolio-modal modal fade" id="portfolioModal4" tabindex="-1" aria-labelledby="portfolioModal4" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center pb-5">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Pantalla</h2>
+                                <div class="divider-custom">
+                                    <div class="divider-custom-line"></div>
+                                    <div class="divider-custom-icon">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="divider-custom-line"></div>
+                                </div>
+                                <img class="img-fluid rounded mb-5" src="https://via.placeholder.com/800x600" alt="Pantalla">
+                                <p class="mb-4">
+                                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia neque assumenda ipsam nihil, 
+                                    molestias magnam, recusandae quos quis inventore quisquam velit asperiores, vitae? Reprehenderit 
+                                    soluta, eos quod consequuntur itaque. Nam.
+                                </p>
+                                <button class="btn btn-primary" data-bs-dismiss="modal">
+                                    <i class="fas fa-times fa-fw"></i>
+                                    Cerrar Ventana
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5 -->
+    <div class="portfolio-modal modal fade" id="portfolioModal5" tabindex="-1" aria-labelledby="portfolioModal5" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center pb-5">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Caja</h2>
+                                <div class="divider-custom">
+                                    <div class="divider-custom-line"></div>
+                                    <div class="divider-custom-icon">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="divider-custom-line"></div>
+                                </div>
+                                <img class="img-fluid rounded mb-5" src="https://via.placeholder.com/800x600" alt="Caja">
+                                <p class="mb-4">
+                                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia neque assumenda ipsam nihil, 
+                                    molestias magnam, recusandae quos quis inventore quisquam velit asperiores, vitae? Reprehenderit 
+                                    soluta, eos quod consequuntur itaque. Nam.
+                                </p>
+                                <button class="btn btn-primary" data-bs-dismiss="modal">
+                                    <i class="fas fa-times fa-fw"></i>
+                                    Cerrar Ventana
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6 -->
+    <div class="portfolio-modal modal fade" id="portfolioModal6" tabindex="-1" aria-labelledby="portfolioModal6" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center pb-5">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Cámara</h2>
+                                <div class="divider-custom">
+                                    <div class="divider-custom-line"></div>
+                                    <div class="divider-custom-icon">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="divider-custom-line"></div>
+                                </div>
+                                <img class="img-fluid rounded mb-5" src="https://via.placeholder.com/800x600" alt="Cámara">
+                                <p class="mb-4">
+                                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Mollitia neque assumenda ipsam nihil, 
+                                    molestias magnam, recusandae quos quis inventore quisquam velit asperiores, vitae? Reprehenderit 
+                                    soluta, eos quod consequuntur itaque. Nam.
+                                </p>
+                                <button class="btn btn-primary" data-bs-dismiss="modal">
+                                    <i class="fas fa-times fa-fw"></i>
+                                    Cerrar Ventana
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 
+        ============================================
+        SCRIPTS DE BOOTSTRAP Y JAVASCRIPT
+        ============================================
+    -->
+    
+    <!-- Bootstrap Bundle JS (incluye Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 
+        bootstrap.bundle.min.js: JavaScript de Bootstrap 5
+        Incluye Popper.js para tooltips y popovers
+    -->
+    
+    <!-- Smooth Scroll Script (opcional, para mejor UX) -->
+    <script>
+        // Smooth scroll para enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

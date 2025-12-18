@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 4: Formularios y Desplegables</title>
+    <link rel="stylesheet" href="estilos/formulariosestilos.css">
+</head>
+<body>
+    <!-- 
+        LECCIÓN 4: FORMULARIOS Y DESPLEGABLES
+        
+        Los formularios permiten recopilar información del usuario.
+        Incluyen campos de texto, desplegables, checkboxes, radio buttons, etc.
+        
+        CONCEPTOS PRINCIPALES:
+        - <form>: Contenedor del formulario
+        - <input>: Campos de entrada (text, email, password, etc.)
+        - <label>: Etiquetas para los campos
+        - <select>: Listas desplegables
+        - <option>: Opciones dentro de select
+        - <textarea>: Área de texto multilínea
+        - <button>: Botones de envío
+        - Atributos: type, name, id, for, placeholder, required
+    -->
+    
+    <header>
+        <h1>Lección 4: Formularios y Desplegables</h1>
+        <p>Aprende a crear formularios interactivos y listas desplegables</p>
+        <nav>
+            <a href="index.html">← Volver al índice</a>
+            <a href="03-responsive.html">← Lección anterior</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="explicacion">
+            <h2>¿Qué son los Formularios?</h2>
+            <p>
+                Los formularios HTML permiten recopilar información del usuario.
+                Incluyen campos de texto, listas desplegables, checkboxes, botones
+                y más. Son esenciales para crear páginas interactivas.
+            </p>
+        </section>
+
+        <!-- 
+            Ejemplo 1: Formulario Básico
+            Campos de texto simples
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 1: Formulario Básico</h2>
+            <form class="formulario-basico">
+                <!-- 
+                    <form>: Contenedor del formulario
+                    action: URL donde se envía el formulario (opcional)
+                    method: Método HTTP (get o post)
+                -->
+                <div class="campo">
+                    <!-- 
+                        <div class="campo">: Contenedor para agrupar label e input
+                    -->
+                    <label for="nombre">Nombre:</label>
+                    <!-- 
+                        <label>: Etiqueta descriptiva del campo
+                        for="nombre": Asocia el label con el input que tiene id="nombre"
+                        Mejora la accesibilidad: al hacer clic en el label, se enfoca el input
+                    -->
+                    <input type="text" id="nombre" name="nombre" placeholder="Ingresa tu nombre">
+                    <!-- 
+                        <input>: Campo de entrada
+                        type="text": Tipo de campo (texto)
+                        id="nombre": Identificador único (usado por el label)
+                        name="nombre": Nombre del campo (usado al enviar el formulario)
+                        placeholder: Texto de ejemplo que aparece cuando está vacío
+                    -->
+                </div>
+                
+                <div class="campo">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="tu@email.com">
+                    <!-- 
+                        type="email": Valida que sea un email válido
+                        En móviles, muestra teclado optimizado para email
+                    -->
+                </div>
+                
+                <div class="campo">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••">
+                    <!-- 
+                        type="password": Oculta el texto mientras se escribe
+                    -->
+                </div>
+                
+                <button type="submit">Enviar</button>
+                <!-- 
+                    <button type="submit">: Botón que envía el formulario
+                    type="submit": Indica que es un botón de envío
+                -->
+            </form>
+        </section>
+
+        <!-- 
+            Ejemplo 2: Lista Desplegable (Select)
+            Menú desplegable con opciones
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 2: Lista Desplegable (Select)</h2>
+            <form class="formulario-select">
+                <div class="campo">
+                    <label for="pais">País:</label>
+                    <select id="pais" name="pais">
+                        <!-- 
+                            <select>: Crea una lista desplegable
+                            id y name: Identificadores del campo
+                        -->
+                        <option value="">Selecciona un país</option>
+                        <!-- 
+                            <option>: Opción dentro del select
+                            value="": Valor que se envía (vacío para placeholder)
+                            El texto entre las etiquetas es lo que se muestra
+                        -->
+                        <option value="mx">México</option>
+                        <option value="es">España</option>
+                        <option value="ar">Argentina</option>
+                        <option value="co">Colombia</option>
+                        <option value="pe">Perú</option>
+                    </select>
+                </div>
+                
+                <div class="campo">
+                    <label for="ciudad">Ciudad:</label>
+                    <select id="ciudad" name="ciudad" multiple>
+                        <!-- 
+                            multiple: Permite seleccionar múltiples opciones
+                            Mantén presionada Ctrl (Windows) o Cmd (Mac) para seleccionar varias
+                        -->
+                        <option value="cdmx">Ciudad de México</option>
+                        <option value="madrid">Madrid</option>
+                        <option value="bogota">Bogotá</option>
+                        <option value="lima">Lima</option>
+                        <option value="buenosaires">Buenos Aires</option>
+                    </select>
+                </div>
+            </form>
+        </section>
+
+        <!-- 
+            Ejemplo 3: Checkboxes y Radio Buttons
+            Opciones de selección múltiple y única
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 3: Checkboxes y Radio Buttons</h2>
+            <form class="formulario-opciones">
+                <div class="campo">
+                    <label>Intereses (puedes elegir varios):</label>
+                    <!-- 
+                        Checkboxes: Permiten selección múltiple
+                    -->
+                    <div class="opciones">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="intereses" value="tecnologia">
+                            <!-- 
+                                type="checkbox": Permite seleccionar múltiples opciones
+                                name="intereses": Mismo name para agrupar checkboxes
+                                value="tecnologia": Valor que se envía si está seleccionado
+                            -->
+                            Tecnología
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="intereses" value="deportes">
+                            Deportes
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="intereses" value="musica">
+                            Música
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="intereses" value="viajes">
+                            Viajes
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="campo">
+                    <label>Género (elige uno):</label>
+                    <!-- 
+                        Radio buttons: Permiten selección única
+                    -->
+                    <div class="opciones">
+                        <label class="radio-label">
+                            <input type="radio" name="genero" value="masculino">
+                            <!-- 
+                                type="radio": Permite seleccionar solo una opción
+                                name="genero": Mismo name para agrupar radios (solo uno puede estar seleccionado)
+                                value="masculino": Valor que se envía
+                            -->
+                            Masculino
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="genero" value="femenino">
+                            Femenino
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="genero" value="otro">
+                            Otro
+                        </label>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- 
+            Ejemplo 4: Textarea
+            Área de texto multilínea
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 4: Área de Texto (Textarea)</h2>
+            <form class="formulario-textarea">
+                <div class="campo">
+                    <label for="mensaje">Mensaje:</label>
+                    <textarea id="mensaje" name="mensaje" rows="5" cols="50" placeholder="Escribe tu mensaje aquí..."></textarea>
+                    <!-- 
+                        <textarea>: Área de texto multilínea
+                        rows="5": Número de filas visibles
+                        cols="50": Número de columnas (ancho aproximado)
+                        placeholder: Texto de ejemplo
+                    -->
+                </div>
+                
+                <div class="campo">
+                    <label for="comentario">Comentario:</label>
+                    <textarea id="comentario" name="comentario" rows="3" placeholder="Comentarios adicionales..."></textarea>
+                </div>
+            </form>
+        </section>
+
+        <!-- 
+            Ejemplo 5: Tipos de Input Avanzados
+            Diferentes tipos de campos
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 5: Tipos de Input Avanzados</h2>
+            <form class="formulario-avanzado">
+                <div class="campo">
+                    <label for="fecha">Fecha:</label>
+                    <input type="date" id="fecha" name="fecha">
+                    <!-- 
+                        type="date": Muestra un selector de fecha
+                    -->
+                </div>
+                
+                <div class="campo">
+                    <label for="hora">Hora:</label>
+                    <input type="time" id="hora" name="hora">
+                    <!-- 
+                        type="time": Muestra un selector de hora
+                    -->
+                </div>
+                
+                <div class="campo">
+                    <label for="numero">Número:</label>
+                    <input type="number" id="numero" name="numero" min="0" max="100" step="1">
+                    <!-- 
+                        type="number": Solo acepta números
+                        min="0": Valor mínimo
+                        max="100": Valor máximo
+                        step="1": Incremento al usar las flechas
+                    -->
+                </div>
+                
+                <div class="campo">
+                    <label for="rango">Rango:</label>
+                    <input type="range" id="rango" name="rango" min="0" max="100" value="50">
+                    <!-- 
+                        type="range": Control deslizante
+                        value="50": Valor inicial
+                    -->
+                    <span class="valor-rango">50</span>
+                </div>
+                
+                <div class="campo">
+                    <label for="color">Color favorito:</label>
+                    <input type="color" id="color" name="color" value="#3498db">
+                    <!-- 
+                        type="color": Selector de color
+                        value="#3498db": Color inicial
+                    -->
+                </div>
+                
+                <div class="campo">
+                    <label for="url">Sitio web:</label>
+                    <input type="url" id="url" name="url" placeholder="https://ejemplo.com">
+                    <!-- 
+                        type="url": Valida que sea una URL válida
+                    -->
+                </div>
+            </form>
+        </section>
+
+        <!-- 
+            Ejemplo 6: Formulario Completo
+            Combinando todos los elementos
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 6: Formulario Completo</h2>
+            <form class="formulario-completo">
+                <h3>Formulario de Contacto</h3>
+                
+                <div class="campo">
+                    <label for="nombre-completo">Nombre Completo: <span class="requerido">*</span></label>
+                    <input type="text" id="nombre-completo" name="nombre-completo" required>
+                    <!-- 
+                        required: Campo obligatorio (no se puede enviar vacío)
+                    -->
+                </div>
+                
+                <div class="campo">
+                    <label for="email-completo">Email: <span class="requerido">*</span></label>
+                    <input type="email" id="email-completo" name="email-completo" required>
+                </div>
+                
+                <div class="campo">
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="+52 55 1234 5678">
+                    <!-- 
+                        type="tel": Optimizado para números de teléfono
+                    -->
+                </div>
+                
+                <div class="campo">
+                    <label for="asunto">Asunto:</label>
+                    <select id="asunto" name="asunto">
+                        <option value="">Selecciona un asunto</option>
+                        <option value="consulta">Consulta</option>
+                        <option value="soporte">Soporte</option>
+                        <option value="ventas">Ventas</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                
+                <div class="campo">
+                    <label for="mensaje-completo">Mensaje: <span class="requerido">*</span></label>
+                    <textarea id="mensaje-completo" name="mensaje-completo" rows="6" required></textarea>
+                </div>
+                
+                <div class="campo">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="acepto" required>
+                        Acepto los términos y condiciones <span class="requerido">*</span>
+                    </label>
+                </div>
+                
+                <div class="botones">
+                    <button type="submit">Enviar</button>
+                    <button type="reset">Limpiar</button>
+                    <!-- 
+                        type="reset": Limpia todos los campos del formulario
+                    -->
+                </div>
+            </form>
+        </section>
+
+        <section class="resumen">
+            <h2>Resumen de Elementos de Formulario</h2>
+            <ul>
+                <li><strong>&lt;form&gt;</strong> - Contenedor del formulario</li>
+                <li><strong>&lt;input&gt;</strong> - Campo de entrada (text, email, password, date, etc.)</li>
+                <li><strong>&lt;label&gt;</strong> - Etiqueta descriptiva (mejora accesibilidad)</li>
+                <li><strong>&lt;select&gt;</strong> - Lista desplegable</li>
+                <li><strong>&lt;option&gt;</strong> - Opción dentro de select</li>
+                <li><strong>&lt;textarea&gt;</strong> - Área de texto multilínea</li>
+                <li><strong>&lt;button&gt;</strong> - Botón (submit, reset, button)</li>
+                <li><strong>Atributos importantes:</strong> type, name, id, for, placeholder, required, value</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Lección 4 de 9 - Formularios y Desplegables</p>
+    </footer>
+</body>
+</html>
+

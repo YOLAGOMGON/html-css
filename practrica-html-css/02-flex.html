@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 2: Flexbox</title>
+    <link rel="stylesheet" href="estilos/flexestilos.css">
+</head>
+<body>
+    <!-- 
+        LECCIÓN 2: FLEXBOX
+        
+        Flexbox es un sistema de diseño unidimensional que permite distribuir
+        elementos a lo largo de un eje (horizontal o vertical).
+        
+        CONCEPTOS PRINCIPALES:
+        - display: flex - Activa el modo Flexbox
+        - flex-direction - Define la dirección (row, column)
+        - justify-content - Alineación en el eje principal
+        - align-items - Alineación en el eje cruzado
+        - flex-wrap - Permite que los elementos se envuelvan
+        - flex-grow, flex-shrink, flex-basis - Control del tamaño
+    -->
+    
+    <header>
+        <h1>Lección 2: Flexbox</h1>
+        <p>Aprende a crear layouts flexibles con Flexbox</p>
+        <nav>
+            <a href="index.html">← Volver al índice</a>
+            <a href="01-grid.html">← Lección anterior</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="explicacion">
+            <h2>¿Qué es Flexbox?</h2>
+            <p>
+                Flexbox es un sistema de diseño unidimensional que permite distribuir
+                elementos a lo largo de un eje principal. Es ideal para alinear elementos,
+                distribuir espacio y crear layouts flexibles que se adaptan al contenido.
+            </p>
+        </section>
+
+        <!-- 
+            Ejemplo 1: Flexbox Básico
+            Contenedor con elementos en fila
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 1: Flexbox Básico (fila horizontal)</h2>
+            <div class="flex-basico">
+                <div class="item">Item 1</div>
+                <div class="item">Item 2</div>
+                <div class="item">Item 3</div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 2: Flexbox en Columna
+            Elementos apilados verticalmente
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 2: Flexbox en Columna (vertical)</h2>
+            <div class="flex-columna">
+                <div class="item">Item 1</div>
+                <div class="item">Item 2</div>
+                <div class="item">Item 3</div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 3: Justify Content
+            Alineación en el eje principal
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 3: Justify Content (alineación horizontal)</h2>
+            <div class="flex-justify">
+                <div class="item">Centrado</div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 4: Align Items
+            Alineación en el eje cruzado
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 4: Align Items (alineación vertical)</h2>
+            <div class="flex-align">
+                <div class="item item-pequeño">Item pequeño</div>
+                <div class="item item-mediano">Item mediano</div>
+                <div class="item item-grande">Item grande</div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 5: Space Between y Around
+            Distribución del espacio
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 5: Distribución de Espacio</h2>
+            <div class="flex-space-between">
+                <div class="item">Item 1</div>
+                <div class="item">Item 2</div>
+                <div class="item">Item 3</div>
+            </div>
+            <div class="flex-space-around">
+                <div class="item">Item 1</div>
+                <div class="item">Item 2</div>
+                <div class="item">Item 3</div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 6: Flex Wrap
+            Elementos que se envuelven
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 6: Flex Wrap (elementos que se envuelven)</h2>
+            <div class="flex-wrap">
+                <div class="item">Item 1</div>
+                <div class="item">Item 2</div>
+                <div class="item">Item 3</div>
+                <div class="item">Item 4</div>
+                <div class="item">Item 5</div>
+                <div class="item">Item 6</div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 7: Flex Grow y Shrink
+            Control del tamaño de los elementos
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 7: Flex Grow (elementos que crecen)</h2>
+            <div class="flex-grow">
+                <div class="item item-normal">Normal</div>
+                <div class="item item-crece">Crece x2</div>
+                <div class="item item-normal">Normal</div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 8: Flexbox Completo
+            Combinando múltiples propiedades
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 8: Layout Completo con Flexbox</h2>
+            <div class="flex-layout">
+                <header class="flex-header">Header</header>
+                <div class="flex-body">
+                    <aside class="flex-sidebar">Sidebar</aside>
+                    <main class="flex-content">Contenido Principal</main>
+                </div>
+                <footer class="flex-footer">Footer</footer>
+            </div>
+        </section>
+
+        <section class="resumen">
+            <h2>Resumen de Propiedades Flexbox</h2>
+            <ul>
+                <li><strong>display: flex</strong> - Activa el modo Flexbox</li>
+                <li><strong>flex-direction</strong> - Dirección (row, column, row-reverse, column-reverse)</li>
+                <li><strong>justify-content</strong> - Alineación en eje principal (flex-start, center, flex-end, space-between, space-around)</li>
+                <li><strong>align-items</strong> - Alineación en eje cruzado (flex-start, center, flex-end, stretch)</li>
+                <li><strong>flex-wrap</strong> - Permite envolver elementos (nowrap, wrap, wrap-reverse)</li>
+                <li><strong>flex-grow</strong> - Factor de crecimiento del elemento</li>
+                <li><strong>flex-shrink</strong> - Factor de reducción del elemento</li>
+                <li><strong>flex-basis</strong> - Tamaño base del elemento</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Lección 2 de 9 - Flexbox</p>
+    </footer>
+</body>
+</html>
+

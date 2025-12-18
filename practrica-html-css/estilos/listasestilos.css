@@ -1,0 +1,586 @@
+/* 
+    ARCHIVO: listasestilos.css
+    DESCRIPCIÓN: Estilos para la lección de Listas (05-listas.html)
+    
+    CONCEPTOS QUE APRENDERÁS:
+    - Estilos para listas (ul, ol, li)
+    - list-style-type (tipo de viñeta)
+    - list-style-position (posición de viñeta)
+    - list-style-image (imagen como viñeta)
+    - Listas anidadas
+    - Listas interactivas con hover
+    - Listas como tarjetas
+*/
+
+/* 
+    RESET BÁSICO
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 
+    ESTILOS GENERALES
+*/
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+/* 
+    HEADER
+*/
+header {
+    background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 30px;
+    border-radius: 8px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+header nav {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+header nav a:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 
+    MAIN
+*/
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 
+    SECTION
+*/
+section {
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+section h2 {
+    color: #30cfd0;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+
+/* 
+    EJEMPLO 1: LISTA BÁSICA
+    Lista desordenada simple
+*/
+.lista-basica {
+    list-style-type: disc;
+    /* 
+        list-style-type: Tipo de viñeta
+        Valores comunes:
+        - disc: Círculo relleno (por defecto en ul)
+        - circle: Círculo vacío
+        - square: Cuadrado
+        - none: Sin viñeta
+        - decimal: Números (1, 2, 3...)
+        - lower-roman: Números romanos minúsculos (i, ii, iii...)
+        - upper-roman: Números romanos mayúsculos (I, II, III...)
+        - lower-alpha: Letras minúsculas (a, b, c...)
+        - upper-alpha: Letras mayúsculas (A, B, C...)
+    */
+    padding-left: 30px;
+    /* 
+        padding-left: Espacio para las viñetas
+    */
+}
+
+.lista-basica li {
+    margin-bottom: 10px;
+    /* 
+        margin-bottom: Espacio entre elementos
+    */
+    line-height: 1.8;
+}
+
+/* 
+    EJEMPLO 2: LISTA ORDENADA
+    Lista numerada con estilos personalizados
+*/
+.lista-ordenada {
+    list-style-type: decimal;
+    /* 
+        list-style-type: decimal - Números (1, 2, 3...)
+    */
+    padding-left: 30px;
+    counter-reset: item;
+    /* 
+        counter-reset: Inicializa un contador (para uso avanzado)
+    */
+}
+
+.lista-ordenada li {
+    margin-bottom: 10px;
+    line-height: 1.8;
+    padding-left: 10px;
+}
+
+/* 
+    EJEMPLO 3: LISTA ANIDADA
+    Lista dentro de otra lista
+*/
+.lista-anidada {
+    list-style-type: disc;
+    padding-left: 30px;
+}
+
+.lista-anidada li {
+    margin-bottom: 10px;
+    line-height: 1.8;
+}
+
+.lista-anidada ul {
+    /* 
+        Selector para listas anidadas
+    */
+    list-style-type: circle;
+    /* 
+        circle: Círculo vacío para sublistas
+    */
+    margin-top: 10px;
+    margin-left: 20px;
+    /* 
+        margin-left: Indentación adicional para sublistas
+    */
+}
+
+.lista-anidada ul ul {
+    /* 
+        Sublistas de segundo nivel
+    */
+    list-style-type: square;
+    /* 
+        square: Cuadrado para sublistas de segundo nivel
+    */
+}
+
+/* 
+    EJEMPLO 4: LISTA DE DEFINICIÓN
+    Estilos para dl, dt, dd
+*/
+.lista-definicion {
+    /* 
+        dl: Lista de definición
+    */
+}
+
+.lista-definicion dt {
+    /* 
+        dt: Término de definición
+    */
+    font-weight: bold;
+    color: #30cfd0;
+    font-size: 1.2em;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.lista-definicion dd {
+    /* 
+        dd: Descripción de definición
+    */
+    margin-left: 20px;
+    /* 
+        margin-left: Indentación para la descripción
+    */
+    margin-bottom: 15px;
+    padding-left: 15px;
+    border-left: 3px solid #30cfd0;
+    /* 
+        border-left: Borde izquierdo para destacar
+    */
+    line-height: 1.8;
+}
+
+/* 
+    EJEMPLO 5: LISTA CON ICONOS PERSONALIZADOS
+    Viñetas personalizadas usando ::before
+*/
+.lista-iconos {
+    list-style: none;
+    /* 
+        list-style: none - Elimina las viñetas por defecto
+    */
+    padding-left: 0;
+}
+
+.lista-iconos li {
+    position: relative;
+    /* 
+        position: relative - Permite posicionar elementos hijos de forma absoluta
+    */
+    padding-left: 40px;
+    /* 
+        padding-left: Espacio para el icono personalizado
+    */
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+.lista-iconos li::before {
+    /* 
+        ::before - Pseudo-elemento que se inserta antes del contenido
+        Se usa para crear iconos personalizados
+    */
+    content: "✓";
+    /* 
+        content: Contenido del pseudo-elemento
+        Puede ser texto, símbolos, o incluso imágenes
+    */
+    position: absolute;
+    /* 
+        position: absolute - Posiciona el elemento de forma absoluta
+    */
+    left: 0;
+    /* 
+        left: 0 - Alineado a la izquierda
+    */
+    top: 0;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+    color: white;
+    border-radius: 50%;
+    /* 
+        border-radius: 50% - Crea un círculo perfecto
+    */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+/* 
+    EJEMPLO 6: LISTA INTERACTIVA CON HOVER
+    Efectos al pasar el mouse
+*/
+.lista-interactiva {
+    list-style: none;
+    padding-left: 0;
+}
+
+.lista-interactiva li {
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    background-color: #f8f9fa;
+    border-left: 4px solid #30cfd0;
+    border-radius: 6px;
+    transition: all 0.3s;
+    /* 
+        transition: all 0.3s - Transición suave para todos los cambios
+    */
+    cursor: pointer;
+    /* 
+        cursor: pointer - Cursor de mano
+    */
+}
+
+.lista-interactiva li:hover {
+    /* 
+        :hover - Estilos cuando el mouse está sobre el elemento
+    */
+    background-color: #e9ecef;
+    /* 
+        background-color: Cambia el fondo
+    */
+    transform: translateX(10px);
+    /* 
+        transform: translateX(10px) - Se mueve 10px a la derecha
+    */
+    border-left-width: 6px;
+    /* 
+        border-left-width: Aumenta el grosor del borde
+    */
+    box-shadow: 0 4px 8px rgba(48, 207, 208, 0.2);
+    /* 
+        box-shadow: Añade una sombra
+    */
+}
+
+/* 
+    EJEMPLO 7: LISTA DE TARJETAS
+    Cada elemento como una tarjeta
+*/
+.lista-tarjetas {
+    list-style: none;
+    padding-left: 0;
+    display: grid;
+    /* 
+        display: grid - Usa Grid para distribuir las tarjetas
+    */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* 
+        grid-template-columns: Columnas que se adaptan automáticamente
+        minmax(250px, 1fr): Mínimo 250px, máximo 1 fracción
+    */
+    gap: 20px;
+    /* 
+        gap: Espacio entre tarjetas
+    */
+}
+
+.lista-tarjetas li {
+    background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.lista-tarjetas li:hover {
+    transform: translateY(-5px);
+    /* 
+        transform: translateY(-5px) - Se mueve 5px hacia arriba
+    */
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+}
+
+.lista-tarjetas h3 {
+    margin-bottom: 10px;
+    font-size: 1.3em;
+}
+
+.lista-tarjetas p {
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* 
+    EJEMPLO 8: LISTA DE NAVEGACIÓN
+    Lista usada como menú
+*/
+.lista-navegacion {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    /* 
+        display: flex - Distribuye los elementos horizontalmente
+    */
+    gap: 10px;
+    flex-wrap: wrap;
+    /* 
+        flex-wrap: wrap - Se envuelven en pantallas pequeñas
+    */
+}
+
+.lista-navegacion li {
+    flex: 1;
+    /* 
+        flex: 1 - Cada elemento ocupa espacio igual
+    */
+    min-width: 120px;
+}
+
+.lista-navegacion a {
+    display: block;
+    /* 
+        display: block - El enlace ocupa todo el espacio del li
+    */
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 6px;
+    transition: all 0.3s;
+    font-weight: bold;
+}
+
+.lista-navegacion a:hover {
+    background: linear-gradient(135deg, #330867 0%, #30cfd0 100%);
+    /* 
+        background: Degradado invertido al pasar el mouse
+    */
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(48, 207, 208, 0.3);
+}
+
+/* 
+    EJEMPLO 9: LISTA CON CONTADORES CSS
+    Numeración personalizada
+*/
+.lista-contadores {
+    list-style: none;
+    padding-left: 0;
+    counter-reset: contador;
+    /* 
+        counter-reset: Inicializa el contador llamado "contador"
+    */
+}
+
+.lista-contadores li {
+    counter-increment: contador;
+    /* 
+        counter-increment: Incrementa el contador en 1 por cada li
+    */
+    padding-left: 50px;
+    margin-bottom: 15px;
+    position: relative;
+    line-height: 1.8;
+}
+
+.lista-contadores li::before {
+    content: counter(contador);
+    /* 
+        content: counter(contador) - Muestra el valor del contador
+    */
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+/* 
+    EJEMPLO 10: LISTA COMPLETA COMBINADA
+    Combinando diferentes estilos
+*/
+.lista-completa {
+    list-style: none;
+    padding-left: 0;
+}
+
+.lista-completa li {
+    background-color: #f8f9fa;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border-left: 5px solid #30cfd0;
+    transition: all 0.3s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.lista-completa li:hover {
+    background-color: #e9ecef;
+    transform: translateX(5px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.lista-completa li strong {
+    display: block;
+    /* 
+        display: block - El strong ocupa toda la línea
+    */
+    color: #30cfd0;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.lista-completa li p {
+    color: #666;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* 
+    SECCIÓN DE RESUMEN
+*/
+.resumen {
+    background-color: #f8f9fa;
+}
+
+.resumen ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.resumen li {
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: white;
+    border-left: 4px solid #30cfd0;
+    border-radius: 4px;
+}
+
+.resumen strong {
+    color: #30cfd0;
+}
+
+/* 
+    FOOTER
+*/
+footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 8px;
+}
+
+/* 
+    MEDIA QUERIES - RESPONSIVE
+*/
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    section {
+        padding: 20px;
+    }
+    
+    .lista-tarjetas {
+        grid-template-columns: 1fr;
+        /* 
+            Una sola columna en móviles
+        */
+    }
+    
+    .lista-navegacion {
+        flex-direction: column;
+        /* 
+            Navegación vertical en móviles
+        */
+    }
+    
+    .lista-navegacion li {
+        min-width: 100%;
+    }
+}
+

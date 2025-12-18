@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Aprendizaje HTML y CSS</title>
+    <link rel="stylesheet" href="estilos/index.css">
+</head>
+<body>
+    <!-- 
+        ESTRUCTURA BÁSICA DE HTML:
+        - <!DOCTYPE html>: Declara que es un documento HTML5
+        - <html lang="es">: Elemento raíz, lang indica el idioma
+        - <head>: Contiene metadatos (no visibles en la página)
+        - <meta charset="UTF-8">: Define la codificación de caracteres
+        - <meta name="viewport">: Configuración para diseño responsive
+        - <title>: Título que aparece en la pestaña del navegador
+        - <link rel="stylesheet">: Enlaza el archivo CSS externo
+        - <body>: Contiene todo el contenido visible de la página
+    -->
+    
+    <header>
+        <!-- 
+            <header>: Sección semántica que representa la cabecera de la página
+            Contiene información introductoria o navegación
+        -->
+        <h1>Guía de Aprendizaje HTML y CSS</h1>
+        <p>Una guía progresiva para dominar HTML y CSS paso a paso</p>
+    </header>
+
+    <nav>
+        <!-- 
+            <nav>: Elemento semántico para navegación
+            Contiene enlaces a diferentes secciones de la página
+        -->
+        <h2>Índice de Lecciones</h2>
+        <ul>
+            <!-- 
+                <ul>: Lista desordenada (unordered list)
+                <li>: Elemento de lista (list item)
+                <a>: Enlace (anchor) - href indica la URL de destino
+            -->
+            <li><a href="01-grid.html">Lección 1: CSS Grid</a></li>
+            <li><a href="02-flex.html">Lección 2: Flexbox</a></li>
+            <li><a href="03-responsive.html">Lección 3: Diseño Responsive</a></li>
+            <li><a href="04-formularios.html">Lección 4: Formularios y Desplegables</a></li>
+            <li><a href="05-listas.html">Lección 5: Listas Interactivas</a></li>
+            <li><a href="06-menu.html">Lección 6: Menús y Botones</a></li>
+            <li><a href="07-enlaces.html">Lección 7: Enlaces y Navegación</a></li>
+            <li><a href="08-iframe.html">Lección 8: Iframes</a></li>
+            <li><a href="09-bootstrap.html">Lección 9: Bootstrap</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- 
+            <main>: Contenido principal de la página
+            Solo debe haber uno por página
+        -->
+        <section>
+            <!-- 
+                <section>: Sección temática del documento
+                Agrupa contenido relacionado
+            -->
+            <h2>Bienvenido a la Guía</h2>
+            <p>
+                Esta guía está diseñada para aprender HTML y CSS de forma progresiva. 
+                Cada lección construye sobre la anterior, incorporando nuevos conceptos 
+                y técnicas. Todas las etiquetas HTML y estilos CSS están documentados 
+                con comentarios explicativos.
+            </p>
+            <p>
+                <strong>Instrucciones:</strong>
+            </p>
+            <ol>
+                <!-- 
+                    <ol>: Lista ordenada (ordered list)
+                    Los elementos se numeran automáticamente
+                -->
+                <li>Abre cada lección en orden</li>
+                <li>Lee los comentarios en el HTML y CSS</li>
+                <li>Experimenta modificando los valores</li>
+                <li>Replica el código en tu propio proyecto</li>
+                <li>Al finalizar, tendrás un conocimiento sólido de HTML y CSS</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer>
+        <!-- 
+            <footer>: Pie de página
+            Contiene información adicional como copyright, enlaces, etc.
+        -->
+        <p>&copy; 2024 - Guía de Aprendizaje HTML y CSS</p>
+    </footer>
+</body>
+</html>
+

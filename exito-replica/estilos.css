@@ -1,0 +1,1200 @@
+/* 
+    ============================================
+    ARCHIVO: estilos.css
+    DESCRIPCIÓN: Estilos para la réplica de Éxito
+    ============================================
+    
+    ESTRUCTURA DEL CSS:
+    1. Reset y variables
+    2. Estilos base
+    3. Utilidades (container, etc.)
+    4. Header
+    5. Hero section
+    6. Categorías
+    7. Productos
+    8. Beneficios
+    9. Footer
+    10. Responsive (media queries)
+*/
+
+/* 
+    ============================================
+    1. RESET Y VARIABLES CSS
+    ============================================
+*/
+
+/* 
+    RESET BÁSICO
+    Elimina estilos por defecto del navegador para tener control total
+*/
+* {
+    margin: 0;
+    /* 
+        margin: 0 - Elimina márgenes externos por defecto
+        Permite control preciso del espaciado
+    */
+    padding: 0;
+    /* 
+        padding: 0 - Elimina relleno interno por defecto
+    */
+    box-sizing: border-box;
+    /* 
+        box-sizing: border-box - Incluye padding y border en el ancho total
+        Sin esto: width: 100px + padding: 20px = 140px total
+        Con esto: width: 100px incluye el padding = 100px total
+        ESENCIAL para layouts precisos
+    */
+}
+
+/* 
+    VARIABLES CSS (Custom Properties)
+    Permiten definir valores reutilizables y fáciles de cambiar
+*/
+:root {
+    /* 
+        :root - Selector para variables globales
+        Equivale a <html> pero con mayor especificidad
+    */
+    
+    /* Colores principales de Éxito */
+    --color-primario: #E31837;
+    /* 
+        --color-primario: Color rojo característico de Éxito
+        Se usa con var(--color-primario) en todo el CSS
+        Ventaja: Cambiar un solo valor actualiza todo el sitio
+    */
+    --color-secundario: #000000;
+    --color-texto: #333333;
+    --color-texto-claro: #666666;
+    --color-fondo: #FFFFFF;
+    --color-fondo-gris: #F5F5F5;
+    
+    /* Espaciado */
+    --espaciado-pequeño: 0.5rem;
+    /* 
+        rem: Unidad relativa al tamaño de fuente del elemento raíz
+        1rem = 16px (por defecto)
+        0.5rem = 8px
+        Ventaja: Se adapta si el usuario cambia el tamaño de fuente
+    */
+    --espaciado-medio: 1rem;
+    --espaciado-grande: 2rem;
+    --espaciado-muy-grande: 4rem;
+    
+    /* Ancho máximo del contenido */
+    --ancho-maximo: 1200px;
+    /* 
+        Limita el ancho en pantallas muy grandes
+        Mejora la legibilidad
+    */
+    
+    /* Sombras */
+    --sombra-suave: 0 2px 4px rgba(0, 0, 0, 0.1);
+    /* 
+        box-shadow: Crea profundidad visual
+        Sintaxis: offset-x offset-y blur-radius color
+        rgba: Color con transparencia (alpha)
+    */
+    --sombra-media: 0 4px 8px rgba(0, 0, 0, 0.15);
+    --sombra-fuerte: 0 8px 16px rgba(0, 0, 0, 0.2);
+    
+    /* Transiciones */
+    --transicion-rapida: 0.2s ease;
+    /* 
+        transition: Animación suave entre estados
+        ease: Curva de animación (inicio lento, medio rápido, fin lento)
+    */
+    --transicion-normal: 0.3s ease;
+}
+
+/* 
+    ============================================
+    2. ESTILOS BASE
+    ============================================
+*/
+
+/* 
+    BODY
+    Estilos base para todo el documento
+*/
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* 
+        font-family: Fuente del texto
+        Lista de fuentes: si la primera no está disponible, usa la siguiente
+        sans-serif: Fuente genérica sin serifas (fallback)
+    */
+    font-size: 16px;
+    /* 
+        font-size: Tamaño base de fuente
+        Todas las unidades rem se basan en esto
+    */
+    line-height: 1.6;
+    /* 
+        line-height: Espaciado entre líneas
+        1.6 = 1.6 veces el tamaño de fuente
+        Mejora la legibilidad
+    */
+    color: var(--color-texto);
+    /* 
+        color: Color del texto usando variable
+    */
+    background-color: var(--color-fondo);
+    /* 
+        background-color: Color de fondo
+    */
+}
+
+/* 
+    ENLACES
+    Estilos base para todos los enlaces
+*/
+a {
+    text-decoration: none;
+    /* 
+        text-decoration: none - Elimina el subrayado por defecto
+        Lo agregaremos solo donde sea necesario
+    */
+    color: inherit;
+    /* 
+        color: inherit - Hereda el color del elemento padre
+        Permite que cada sección defina su propio color
+    */
+    transition: color var(--transicion-rapida);
+    /* 
+        transition: Animación suave al cambiar el color
+    */
+}
+
+/* 
+    IMÁGENES
+    Estilos para que las imágenes sean responsive
+*/
+img {
+    max-width: 100%;
+    /* 
+        max-width: 100% - La imagen nunca será más grande que su contenedor
+        Evita desbordamiento horizontal
+    */
+    height: auto;
+    /* 
+        height: auto - Mantiene la proporción de la imagen
+        Evita que se deforme
+    */
+    display: block;
+    /* 
+        display: block - Elimina el espacio en blanco inferior
+        Las imágenes inline tienen un espacio por defecto
+    */
+}
+
+/* 
+    BOTONES
+    Reset de estilos por defecto
+*/
+button {
+    border: none;
+    /* 
+        border: none - Elimina borde por defecto
+    */
+    background: none;
+    /* 
+        background: none - Elimina fondo por defecto
+    */
+    cursor: pointer;
+    /* 
+        cursor: pointer - Cursor de mano al pasar el mouse
+        Indica que es clickeable
+    */
+    font-family: inherit;
+    /* 
+        font-family: inherit - Hereda la fuente del elemento padre
+    */
+}
+
+/* 
+    ============================================
+    3. UTILIDADES REUTILIZABLES
+    ============================================
+*/
+
+/* 
+    CONTAINER
+    Contenedor principal que limita el ancho y centra el contenido
+*/
+.container {
+    max-width: var(--ancho-maximo);
+    /* 
+        max-width: Limita el ancho máximo
+        En pantallas pequeñas, ocupará todo el ancho disponible
+    */
+    margin: 0 auto;
+    /* 
+        margin: 0 auto - Centra el contenedor horizontalmente
+        0 = sin margen vertical
+        auto = margen horizontal automático (igual a ambos lados)
+    */
+    padding: 0 var(--espaciado-medio);
+    /* 
+        padding: Espacio interno horizontal
+        Evita que el contenido toque los bordes en móviles
+    */
+}
+
+/* 
+    ============================================
+    4. HEADER - CABECERA
+    ============================================
+*/
+
+/* 
+    HEADER PRINCIPAL
+    Contenedor del header completo
+*/
+.header-principal {
+    background-color: var(--color-fondo);
+    /* 
+        background-color: Fondo blanco
+    */
+    box-shadow: var(--sombra-suave);
+    /* 
+        box-shadow: Sombra sutil para separar del contenido
+    */
+    position: sticky;
+    /* 
+        position: sticky - El header se "pega" al hacer scroll
+        top: 0 - Se pega en la parte superior
+    */
+    top: 0;
+    z-index: 1000;
+    /* 
+        z-index: 1000 - Asegura que el header esté sobre otros elementos
+        Valores altos = más arriba en la pila
+    */
+}
+
+/* 
+    HEADER TOP
+    Fila superior con logo, búsqueda y acciones
+*/
+.header-top {
+    display: flex;
+    /* 
+        display: flex - Activa Flexbox
+        Permite alinear elementos horizontalmente
+    */
+    align-items: center;
+    /* 
+        align-items: center - Centra verticalmente los elementos
+    */
+    justify-content: space-between;
+    /* 
+        justify-content: space-between - Distribuye el espacio
+        Primer elemento al inicio, último al final, resto con espacio igual
+    */
+    padding: var(--espaciado-medio) 0;
+    /* 
+        padding: Espacio interno vertical
+    */
+    gap: var(--espaciado-medio);
+    /* 
+        gap: Espacio entre elementos flex
+        Más moderno que usar margin en cada elemento
+    */
+}
+
+/* 
+    LOGO
+    Estilos para el logo de Éxito
+*/
+.logo-link {
+    font-size: 1.5rem;
+    /* 
+        font-size: 1.5rem - 1.5 veces el tamaño base (24px)
+    */
+    font-weight: bold;
+    /* 
+        font-weight: bold - Texto en negrita
+    */
+    color: var(--color-primario);
+    /* 
+        color: Color rojo de Éxito
+    */
+    text-transform: uppercase;
+    /* 
+        text-transform: uppercase - Convierte a mayúsculas
+    */
+    letter-spacing: 2px;
+    /* 
+        letter-spacing: Espacio entre letras
+        Da un aspecto más elegante
+    */
+}
+
+/* 
+    BÚSQUEDA
+    Campo de búsqueda con botón
+*/
+.busqueda {
+    flex: 1;
+    /* 
+        flex: 1 - Ocupa el espacio disponible
+        Se expande para llenar el espacio entre logo y acciones
+    */
+    max-width: 600px;
+    /* 
+        max-width: Limita el ancho máximo
+        Evita que sea demasiado ancho en pantallas grandes
+    */
+}
+
+.form-busqueda {
+    display: flex;
+    /* 
+        display: flex - Para alinear input y botón horizontalmente
+    */
+    gap: 0;
+    /* 
+        gap: 0 - Sin espacio (el botón está pegado al input)
+    */
+}
+
+.input-busqueda {
+    flex: 1;
+    /* 
+        flex: 1 - El input ocupa el espacio disponible
+    */
+    padding: 0.75rem 1rem;
+    /* 
+        padding: Espacio interno
+        0.75rem = 12px vertical
+        1rem = 16px horizontal
+    */
+    border: 2px solid #ddd;
+    /* 
+        border: Borde de 2px sólido gris claro
+    */
+    border-radius: 4px 0 0 4px;
+    /* 
+        border-radius: Bordes redondeados
+        4px 0 0 4px = solo esquinas izquierdas redondeadas
+        (arriba-izquierda, arriba-derecha, abajo-derecha, abajo-izquierda)
+    */
+    font-size: 1rem;
+    outline: none;
+    /* 
+        outline: none - Elimina el borde azul por defecto al hacer focus
+        Lo reemplazaremos con un estilo personalizado
+    */
+    transition: border-color var(--transicion-rapida);
+    /* 
+        transition: Animación suave al cambiar el borde
+    */
+}
+
+.input-busqueda:focus {
+    border-color: var(--color-primario);
+    /* 
+        :focus - Estilos cuando el campo tiene el foco (está seleccionado)
+        Cambia el borde a rojo
+    */
+}
+
+.btn-buscar {
+    padding: 0.75rem 1.5rem;
+    background-color: var(--color-primario);
+    color: white;
+    border: 2px solid var(--color-primario);
+    border-radius: 0 4px 4px 0;
+    /* 
+        border-radius: Solo esquinas derechas redondeadas
+        Complementa el input
+    */
+    font-size: 1.2rem;
+    transition: background-color var(--transicion-rapida);
+    /* 
+        transition: Animación al cambiar el fondo
+    */
+}
+
+.btn-buscar:hover {
+    background-color: #c0142d;
+    /* 
+        :hover - Estilos al pasar el mouse
+        Color más oscuro para feedback visual
+    */
+}
+
+/* 
+    ACCIONES DEL USUARIO
+    Botones de cuenta y carrito
+*/
+.acciones-usuario {
+    display: flex;
+    gap: var(--espaciado-medio);
+    /* 
+        gap: Espacio entre los botones
+    */
+}
+
+.btn-accion {
+    display: flex;
+    flex-direction: column;
+    /* 
+        flex-direction: column - Apila icono y texto verticalmente
+    */
+    align-items: center;
+    gap: 0.25rem;
+    /* 
+        gap: Espacio pequeño entre icono y texto
+    */
+    padding: 0.5rem;
+    color: var(--color-texto);
+    border-radius: 4px;
+    transition: background-color var(--transicion-rapida);
+    /* 
+        transition: Animación suave
+    */
+    min-width: 70px;
+    /* 
+        min-width: Ancho mínimo para mantener consistencia
+    */
+}
+
+.btn-accion:hover {
+    background-color: var(--color-fondo-gris);
+    /* 
+        :hover - Fondo gris al pasar el mouse
+    */
+}
+
+.btn-accion .icono {
+    font-size: 1.5rem;
+    /* 
+        font-size: Tamaño del icono (emoji)
+    */
+}
+
+.btn-accion .texto-accion {
+    font-size: 0.875rem;
+    /* 
+        font-size: 0.875rem = 14px (texto más pequeño)
+    */
+}
+
+.btn-carrito {
+    position: relative;
+    /* 
+        position: relative - Para posicionar el badge absolutamente
+    */
+}
+
+.badge-carrito {
+    position: absolute;
+    /* 
+        position: absolute - Posiciona el badge respecto al padre (relative)
+    */
+    top: 0;
+    right: 0;
+    background-color: var(--color-primario);
+    color: white;
+    border-radius: 50%;
+    /* 
+        border-radius: 50% - Crea un círculo perfecto
+    */
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    /* 
+        font-size: 0.75rem = 12px (texto pequeño)
+    */
+    font-weight: bold;
+}
+
+/* 
+    MENÚ PRINCIPAL
+    Navegación horizontal
+*/
+.menu-principal {
+    border-top: 1px solid #eee;
+    /* 
+        border-top: Línea superior para separar del header-top
+    */
+    padding: var(--espaciado-medio) 0;
+}
+
+.menu-lista {
+    display: flex;
+    /* 
+        display: flex - Lista horizontal
+    */
+    list-style: none;
+    /* 
+        list-style: none - Elimina los puntos de la lista
+    */
+    gap: var(--espaciado-grande);
+    /* 
+        gap: Espacio entre items del menú
+    */
+    flex-wrap: wrap;
+    /* 
+        flex-wrap: wrap - Los items se envuelven en pantallas pequeñas
+    */
+}
+
+.menu-link {
+    color: var(--color-texto);
+    font-weight: 500;
+    /* 
+        font-weight: 500 - Peso medio (no tan grueso como bold)
+    */
+    padding: 0.5rem 0;
+    /* 
+        padding: Espacio vertical para área clickeable más grande
+    */
+    position: relative;
+    /* 
+        position: relative - Para posicionar el subrayado
+    */
+    transition: color var(--transicion-rapida);
+}
+
+.menu-link::after {
+    /* 
+        ::after - Pseudo-elemento después del contenido
+        Se usa para crear el subrayado animado
+    */
+    content: '';
+    /* 
+        content: '' - Necesario para que el pseudo-elemento exista
+        Vacío porque solo queremos el efecto visual
+    */
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    /* 
+        width: 0 - Inicialmente sin ancho (invisible)
+    */
+    height: 2px;
+    background-color: var(--color-primario);
+    transition: width var(--transicion-normal);
+    /* 
+        transition: Animación del ancho
+    */
+}
+
+.menu-link:hover::after {
+    width: 100%;
+    /* 
+        :hover::after - Al pasar el mouse, el subrayado crece
+    */
+}
+
+.menu-link:hover,
+.menu-link.activo {
+    color: var(--color-primario);
+    /* 
+        Cambia el color al pasar el mouse o si está activo
+    */
+}
+
+.menu-link.activo::after {
+    width: 100%;
+    /* 
+        El enlace activo siempre tiene el subrayado completo
+    */
+}
+
+/* 
+    ============================================
+    5. HERO SECTION - BANNER PRINCIPAL
+    ============================================
+*/
+
+.hero {
+    background: linear-gradient(135deg, var(--color-primario) 0%, #c0142d 100%);
+    /* 
+        linear-gradient: Degradado lineal
+        135deg: Ángulo del degradado (diagonal)
+        var(--color-primario): Color inicial
+        #c0142d: Color final (más oscuro)
+    */
+    color: white;
+    padding: var(--espaciado-muy-grande) 0;
+    /* 
+        padding: Espacio vertical grande para impacto visual
+    */
+    text-align: center;
+    /* 
+        text-align: center - Centra el texto
+    */
+}
+
+.hero-contenido {
+    max-width: 800px;
+    /* 
+        max-width: Limita el ancho del contenido
+        Mejora la legibilidad
+    */
+    margin: 0 auto;
+    /* 
+        margin: 0 auto - Centra el contenido
+    */
+}
+
+.hero-titulo {
+    font-size: 3rem;
+    /* 
+        font-size: 3rem = 48px (muy grande para impacto)
+    */
+    font-weight: bold;
+    margin-bottom: var(--espaciado-medio);
+    /* 
+        margin-bottom: Espacio inferior
+    */
+}
+
+.hero-texto {
+    font-size: 1.25rem;
+    /* 
+        font-size: 1.25rem = 20px
+    */
+    margin-bottom: var(--espaciado-grande);
+    opacity: 0.9;
+    /* 
+        opacity: 0.9 - Ligeramente transparente
+    */
+}
+
+.btn-hero {
+    display: inline-block;
+    /* 
+        display: inline-block - Permite aplicar padding y margin
+        Mantiene el comportamiento inline
+    */
+    padding: 1rem 2rem;
+    background-color: white;
+    color: var(--color-primario);
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: transform var(--transicion-normal), box-shadow var(--transicion-normal);
+    /* 
+        transition: Animación para transform y sombra
+    */
+}
+
+.btn-hero:hover {
+    transform: translateY(-3px);
+    /* 
+        transform: translateY(-3px) - Se mueve 3px hacia arriba
+        Efecto de "elevación"
+    */
+    box-shadow: var(--sombra-media);
+    /* 
+        box-shadow: Sombra más pronunciada
+    */
+}
+
+/* 
+    ============================================
+    6. CATEGORÍAS
+    ============================================
+*/
+
+.categorias {
+    padding: var(--espaciado-muy-grande) 0;
+    /* 
+        padding: Espacio vertical grande
+    */
+    background-color: var(--color-fondo-gris);
+    /* 
+        background-color: Fondo gris para contrastar
+    */
+}
+
+.seccion-titulo {
+    font-size: 2rem;
+    /* 
+        font-size: 2rem = 32px
+    */
+    font-weight: bold;
+    margin-bottom: var(--espaciado-grande);
+    text-align: center;
+    color: var(--color-texto);
+}
+
+.categorias-grid {
+    display: grid;
+    /* 
+        display: grid - Activa CSS Grid
+        Permite crear layouts de columnas fácilmente
+    */
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    /* 
+        grid-template-columns: Define las columnas
+        repeat(auto-fit, minmax(150px, 1fr)):
+        - auto-fit: Ajusta automáticamente el número de columnas
+        - minmax(150px, 1fr): Cada columna mínimo 150px, máximo 1fr
+        - 1fr = una fracción del espacio disponible
+        Se adapta automáticamente al tamaño de pantalla
+    */
+    gap: var(--espaciado-medio);
+    /* 
+        gap: Espacio entre elementos del grid
+    */
+}
+
+.categoria-card {
+    background-color: white;
+    padding: var(--espaciado-grande);
+    border-radius: 8px;
+    text-align: center;
+    transition: transform var(--transicion-normal), box-shadow var(--transicion-normal);
+    /* 
+        transition: Animación para transform y sombra
+    */
+    box-shadow: var(--sombra-suave);
+}
+
+.categoria-card:hover {
+    transform: translateY(-5px);
+    /* 
+        transform: translateY(-5px) - Se eleva al pasar el mouse
+    */
+    box-shadow: var(--sombra-media);
+}
+
+.categoria-icono {
+    font-size: 3rem;
+    /* 
+        font-size: 3rem = 48px (iconos grandes)
+    */
+    margin-bottom: var(--espaciado-medio);
+}
+
+.categoria-titulo {
+    font-size: 1.1rem;
+    color: var(--color-texto);
+    font-weight: 600;
+    /* 
+        font-weight: 600 - Semi-bold
+    */
+}
+
+/* 
+    ============================================
+    7. PRODUCTOS
+    ============================================
+*/
+
+.productos {
+    padding: var(--espaciado-muy-grande) 0;
+}
+
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* 
+        minmax(250px, 1fr): Columnas mínimo 250px
+        Más ancho que categorías porque tienen más información
+    */
+    gap: var(--espaciado-grande);
+}
+
+.producto-card {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    /* 
+        overflow: hidden - Oculta contenido que se desborde
+        Necesario para que border-radius funcione en las imágenes
+    */
+    box-shadow: var(--sombra-suave);
+    transition: transform var(--transicion-normal), box-shadow var(--transicion-normal);
+}
+
+.producto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--sombra-media);
+}
+
+.producto-imagen {
+    position: relative;
+    /* 
+        position: relative - Para posicionar el badge absolutamente
+    */
+    width: 100%;
+    padding-top: 100%;
+    /* 
+        padding-top: 100% - Técnica para mantener proporción 1:1 (cuadrado)
+        Crea un contenedor cuadrado sin importar el ancho
+    */
+    background-color: var(--color-fondo-gris);
+    overflow: hidden;
+}
+
+.producto-imagen img {
+    position: absolute;
+    /* 
+        position: absolute - Posiciona la imagen dentro del contenedor
+    */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* 
+        object-fit: cover - La imagen cubre todo el espacio
+        Mantiene proporción y recorta si es necesario
+    */
+}
+
+.producto-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--color-primario);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-weight: bold;
+    z-index: 10;
+    /* 
+        z-index: 10 - Asegura que esté sobre la imagen
+    */
+}
+
+.producto-info {
+    padding: var(--espaciado-medio);
+}
+
+.producto-titulo {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--color-texto);
+}
+
+.producto-descripcion {
+    font-size: 0.875rem;
+    color: var(--color-texto-claro);
+    margin-bottom: var(--espaciado-medio);
+}
+
+.producto-precio {
+    display: flex;
+    align-items: center;
+    gap: var(--espaciado-medio);
+    margin-bottom: var(--espaciado-medio);
+}
+
+.precio-actual {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-primario);
+}
+
+.precio-anterior {
+    font-size: 1rem;
+    color: var(--color-texto-claro);
+    text-decoration: line-through;
+    /* 
+        text-decoration: line-through - Tacha el texto
+        Indica precio anterior
+    */
+}
+
+.btn-agregar-carrito {
+    width: 100%;
+    /* 
+        width: 100% - Ocupa todo el ancho del contenedor
+    */
+    padding: 0.75rem;
+    background-color: var(--color-primario);
+    color: white;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background-color var(--transicion-rapida);
+}
+
+.btn-agregar-carrito:hover {
+    background-color: #c0142d;
+}
+
+/* 
+    ============================================
+    8. BENEFICIOS
+    ============================================
+*/
+
+.beneficios {
+    padding: var(--espaciado-muy-grande) 0;
+    background-color: var(--color-fondo-gris);
+}
+
+.beneficios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--espaciado-grande);
+}
+
+.beneficio-item {
+    text-align: center;
+    padding: var(--espaciado-grande);
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: var(--sombra-suave);
+}
+
+.beneficio-icono {
+    font-size: 3rem;
+    margin-bottom: var(--espaciado-medio);
+}
+
+.beneficio-titulo {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--color-texto);
+}
+
+.beneficio-texto {
+    font-size: 0.875rem;
+    color: var(--color-texto-claro);
+}
+
+/* 
+    ============================================
+    9. FOOTER
+    ============================================
+*/
+
+.footer {
+    background-color: #1a1a1a;
+    /* 
+        background-color: Fondo oscuro
+    */
+    color: #ccc;
+    /* 
+        color: Texto gris claro para contraste
+    */
+    padding: var(--espaciado-muy-grande) 0 var(--espaciado-medio);
+}
+
+.footer-contenido {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* 
+        repeat(auto-fit, minmax(200px, 1fr)): Columnas adaptables
+    */
+    gap: var(--espaciado-grande);
+    margin-bottom: var(--espaciado-grande);
+}
+
+.footer-columna {
+    /* 
+        Cada columna del footer
+    */
+}
+
+.footer-titulo {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: var(--espaciado-medio);
+    color: white;
+}
+
+.footer-lista {
+    list-style: none;
+}
+
+.footer-lista li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-link {
+    color: #ccc;
+    font-size: 0.875rem;
+    transition: color var(--transicion-rapida);
+}
+
+.footer-link:hover {
+    color: white;
+    /* 
+        :hover - Texto blanco al pasar el mouse
+    */
+}
+
+.footer-redes {
+    display: flex;
+    gap: var(--espaciado-medio);
+    margin-bottom: var(--espaciado-grande);
+}
+
+.red-social {
+    font-size: 1.5rem;
+    transition: transform var(--transicion-rapida);
+}
+
+.red-social:hover {
+    transform: scale(1.2);
+    /* 
+        transform: scale(1.2) - Aumenta 20% al pasar el mouse
+    */
+}
+
+.footer-app {
+    margin-top: var(--espaciado-medio);
+}
+
+.footer-app-texto {
+    font-size: 0.875rem;
+    margin-bottom: var(--espaciado-medio);
+}
+
+.footer-app-qr {
+    width: 100px;
+    height: 100px;
+    background-color: white;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-placeholder {
+    color: #333;
+    font-weight: bold;
+}
+
+.footer-copyright {
+    text-align: center;
+    padding-top: var(--espaciado-grande);
+    border-top: 1px solid #333;
+    /* 
+        border-top: Línea separadora
+    */
+    font-size: 0.875rem;
+    color: #999;
+}
+
+/* 
+    ============================================
+    10. RESPONSIVE - MEDIA QUERIES
+    ============================================
+    Ajusta los estilos según el tamaño de pantalla
+*/
+
+/* 
+    TABLETS (máximo 768px)
+*/
+@media (max-width: 768px) {
+    /* 
+        @media: Regla condicional
+        (max-width: 768px): Aplica cuando el ancho es máximo 768px
+    */
+    
+    .header-top {
+        flex-wrap: wrap;
+        /* 
+            flex-wrap: wrap - Los elementos se envuelven
+        */
+    }
+    
+    .busqueda {
+        order: 3;
+        /* 
+            order: 3 - Cambia el orden en flexbox
+            La búsqueda va al final
+        */
+        width: 100%;
+        /* 
+            width: 100% - Ocupa todo el ancho
+        */
+        max-width: 100%;
+    }
+    
+    .hero-titulo {
+        font-size: 2rem;
+        /* 
+            font-size: Título más pequeño en tablets
+        */
+    }
+    
+    .categorias-grid,
+    .productos-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        /* 
+            Columnas más pequeñas en tablets
+        */
+    }
+    
+    .menu-lista {
+        gap: var(--espaciado-medio);
+        /* 
+            gap: Menos espacio entre items
+        */
+    }
+}
+
+/* 
+    MÓVILES (máximo 480px)
+*/
+@media (max-width: 480px) {
+    .hero-titulo {
+        font-size: 1.5rem;
+        /* 
+            font-size: Título aún más pequeño en móviles
+        */
+    }
+    
+    .hero-texto {
+        font-size: 1rem;
+    }
+    
+    .categorias-grid,
+    .productos-grid,
+    .beneficios-grid {
+        grid-template-columns: 1fr;
+        /* 
+            grid-template-columns: 1fr - Una sola columna
+        */
+    }
+    
+    .acciones-usuario {
+        gap: var(--espaciado-pequeño);
+        /* 
+            gap: Menos espacio entre botones
+        */
+    }
+    
+    .btn-accion .texto-accion {
+        display: none;
+        /* 
+            display: none - Oculta el texto en móviles
+            Solo muestra los iconos para ahorrar espacio
+        */
+    }
+    
+    .menu-lista {
+        flex-direction: column;
+        /* 
+            flex-direction: column - Menú vertical en móviles
+        */
+        gap: var(--espaciado-pequeño);
+    }
+    
+    .footer-contenido {
+        grid-template-columns: 1fr;
+        /* 
+            Footer en una sola columna en móviles
+        */
+    }
+}
+

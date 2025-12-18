@@ -1,0 +1,197 @@
+/* 
+    ARCHIVO: index.css
+    DESCRIPCIÓN: Estilos para la página principal (index.html)
+    
+    CONCEPTOS QUE APRENDERÁS:
+    - Selectores básicos (elemento, clase, id)
+    - Propiedades de tipografía
+    - Modelo de caja (margin, padding, border)
+    - Colores y fondos
+    - Diseño básico
+*/
+
+/* 
+    SELECTOR UNIVERSAL (*):
+    Aplica estilos a todos los elementos
+    Útil para resetear márgenes y padding por defecto
+*/
+* {
+    margin: 0;          /* Elimina márgenes externos por defecto */
+    padding: 0;         /* Elimina relleno interno por defecto */
+    box-sizing: border-box; /* Incluye padding y border en el ancho total */
+}
+
+/* 
+    SELECTOR DE ELEMENTO (body):
+    Estilos aplicados directamente al elemento <body>
+*/
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente del texto */
+    line-height: 1.6;   /* Espaciado entre líneas (1.6 veces el tamaño de fuente) */
+    color: #333;        /* Color del texto (gris oscuro) */
+    background-color: #f4f4f4; /* Color de fondo (gris claro) */
+    padding: 20px;      /* Espacio interno de 20px en todos los lados */
+}
+
+/* 
+    SELECTOR DE ELEMENTO (header):
+    Estilos para la cabecera de la página
+*/
+header {
+    background-color: #2c3e50;  /* Fondo azul oscuro */
+    color: white;               /* Texto blanco */
+    padding: 30px;              /* Espacio interno */
+    text-align: center;          /* Centra el texto */
+    margin-bottom: 30px;        /* Espacio inferior de 30px */
+    border-radius: 8px;         /* Bordes redondeados */
+}
+
+/* 
+    SELECTOR DESCENDENTE (header h1):
+    Aplica estilos solo a los <h1> que están dentro de <header>
+*/
+header h1 {
+    font-size: 2.5em;    /* Tamaño de fuente 2.5 veces el tamaño base */
+    margin-bottom: 10px; /* Espacio inferior */
+}
+
+/* 
+    SELECTOR DESCENDENTE (header p):
+    Estilos para párrafos dentro del header
+*/
+header p {
+    font-size: 1.1em;   /* Tamaño de fuente ligeramente mayor */
+    opacity: 0.9;       /* Transparencia (90% opaco) */
+}
+
+/* 
+    SELECTOR DE ELEMENTO (nav):
+    Estilos para la barra de navegación
+*/
+nav {
+    background-color: white;    /* Fondo blanco */
+    padding: 20px;              /* Espacio interno */
+    margin-bottom: 30px;        /* Espacio inferior */
+    border-radius: 8px;         /* Bordes redondeados */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Sombra sutil */
+}
+
+/* 
+    SELECTOR DESCENDENTE (nav h2):
+    Título de la sección de navegación
+*/
+nav h2 {
+    color: #2c3e50;     /* Color del texto */
+    margin-bottom: 15px; /* Espacio inferior */
+    font-size: 1.5em;   /* Tamaño de fuente */
+}
+
+/* 
+    SELECTOR DESCENDENTE (nav ul):
+    Lista de navegación
+*/
+nav ul {
+    list-style: none;   /* Elimina los puntos de la lista */
+}
+
+/* 
+    SELECTOR DESCENDENTE (nav li):
+    Elementos individuales de la lista
+*/
+nav li {
+    margin-bottom: 10px; /* Espacio entre elementos */
+}
+
+/* 
+    SELECTOR DESCENDENTE (nav a):
+    Enlaces dentro de la navegación
+*/
+nav a {
+    color: #3498db;         /* Color azul para los enlaces */
+    text-decoration: none;  /* Elimina el subrayado */
+    font-size: 1.1em;       /* Tamaño de fuente */
+    display: block;         /* Hace que el enlace ocupe todo el ancho */
+    padding: 10px;          /* Espacio interno */
+    border-left: 4px solid #3498db; /* Borde izquierdo azul */
+    transition: all 0.3s;   /* Transición suave para cambios */
+}
+
+/* 
+    PSEUDOCLASE :hover:
+    Estilos que se aplican cuando el mouse está sobre el elemento
+*/
+nav a:hover {
+    background-color: #ecf0f1;  /* Fondo gris claro al pasar el mouse */
+    padding-left: 20px;         /* Aumenta el padding izquierdo */
+    color: #2980b9;              /* Cambia el color del texto */
+}
+
+/* 
+    SELECTOR DE ELEMENTO (main):
+    Contenedor del contenido principal
+*/
+main {
+    background-color: white;    /* Fondo blanco */
+    padding: 30px;              /* Espacio interno */
+    border-radius: 8px;         /* Bordes redondeados */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Sombra */
+}
+
+/* 
+    SELECTOR DESCENDENTE (section):
+    Secciones dentro del contenido principal
+*/
+section {
+    margin-bottom: 20px; /* Espacio inferior */
+}
+
+/* 
+    SELECTOR DESCENDENTE (h2):
+    Títulos de sección
+*/
+h2 {
+    color: #2c3e50;     /* Color del texto */
+    margin-bottom: 15px; /* Espacio inferior */
+    font-size: 1.8em;   /* Tamaño de fuente */
+}
+
+/* 
+    SELECTOR DESCENDENTE (p):
+    Párrafos
+*/
+p {
+    margin-bottom: 15px; /* Espacio inferior */
+    line-height: 1.8;    /* Espaciado entre líneas */
+}
+
+/* 
+    SELECTOR DESCENDENTE (ol):
+    Listas ordenadas
+*/
+ol {
+    margin-left: 30px;   /* Sangría izquierda */
+    margin-bottom: 20px; /* Espacio inferior */
+}
+
+/* 
+    SELECTOR DESCENDENTE (ol li):
+    Elementos de lista ordenada
+*/
+ol li {
+    margin-bottom: 10px; /* Espacio entre elementos */
+    line-height: 1.8;    /* Espaciado entre líneas */
+}
+
+/* 
+    SELECTOR DE ELEMENTO (footer):
+    Pie de página
+*/
+footer {
+    background-color: #2c3e50;  /* Fondo azul oscuro */
+    color: white;               /* Texto blanco */
+    text-align: center;         /* Centra el texto */
+    padding: 20px;              /* Espacio interno */
+    margin-top: 30px;           /* Espacio superior */
+    border-radius: 8px;        /* Bordes redondeados */
+}
+

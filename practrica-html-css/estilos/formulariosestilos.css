@@ -1,0 +1,611 @@
+/* 
+    ARCHIVO: formulariosestilos.css
+    DESCRIPCIÓN: Estilos para la lección de Formularios (04-formularios.html)
+    
+    CONCEPTOS QUE APRENDERÁS:
+    - Estilos para formularios
+    - Estilos para inputs, selects, textareas
+    - Estados de campos (focus, hover, disabled)
+    - Diseño responsive de formularios
+    - Validación visual
+*/
+
+/* 
+    RESET BÁSICO
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 
+    ESTILOS GENERALES
+*/
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+/* 
+    HEADER
+*/
+header {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 30px;
+    border-radius: 8px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+header nav {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+header nav a:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 
+    MAIN
+*/
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 
+    SECTION
+*/
+section {
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+section h2 {
+    color: #fa709a;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+
+/* 
+    ESTILOS GENERALES PARA FORMULARIOS
+*/
+form {
+    max-width: 600px;
+    /* 
+        max-width: Limita el ancho del formulario para mejor legibilidad
+    */
+}
+
+/* 
+    ESTILOS PARA CAMPOS (CONTENEDOR DE LABEL + INPUT)
+*/
+.campo {
+    margin-bottom: 20px;
+    /* 
+        margin-bottom: Espacio entre campos
+    */
+}
+
+.campo label {
+    display: block;
+    /* 
+        display: block - El label ocupa toda la línea
+        Permite que el input esté en la siguiente línea
+    */
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+}
+
+.campo label:not(.checkbox-label):not(.radio-label) {
+    /* 
+        :not() - Excluye labels con estas clases
+        Solo aplica a labels normales, no a checkbox/radio
+    */
+    font-size: 1em;
+}
+
+/* 
+    ESTILOS PARA INPUTS DE TEXTO
+*/
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="url"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="color"] {
+    width: 100%;
+    /* 
+        width: 100% - Ocupa todo el ancho del contenedor
+    */
+    padding: 12px;
+    /* 
+        padding: Espacio interno del input
+    */
+    border: 2px solid #ddd;
+    /* 
+        border: Borde de 2px sólido gris claro
+    */
+    border-radius: 6px;
+    /* 
+        border-radius: Bordes redondeados
+    */
+    font-size: 1em;
+    font-family: inherit;
+    /* 
+        font-family: inherit - Hereda la fuente del elemento padre
+    */
+    transition: border-color 0.3s, box-shadow 0.3s;
+    /* 
+        transition: Animación suave al cambiar propiedades
+    */
+}
+
+/* 
+    ESTADO FOCUS (CUANDO EL CAMPO ESTÁ SELECCIONADO)
+*/
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="tel"]:focus,
+input[type="url"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+input[type="time"]:focus,
+input[type="color"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    /* 
+        outline: none - Elimina el borde azul por defecto del navegador
+    */
+    border-color: #fa709a;
+    /* 
+        border-color: Cambia el color del borde al rosa
+    */
+    box-shadow: 0 0 0 3px rgba(250, 112, 154, 0.1);
+    /* 
+        box-shadow: Crea un efecto de resaltado suave
+        0 0 0 3px = sombra sin desplazamiento, difuminada 3px
+        rgba(250, 112, 154, 0.1) = rosa al 10% de opacidad
+    */
+}
+
+/* 
+    PLACEHOLDER (TEXTO DE EJEMPLO)
+*/
+input::placeholder,
+textarea::placeholder {
+    color: #999;
+    /* 
+        color: Color gris para el texto de placeholder
+    */
+    opacity: 1;
+    /* 
+        opacity: 1 - Asegura que el color se aplique correctamente
+    */
+}
+
+/* 
+    ESTILOS PARA SELECT (LISTAS DESPLEGABLES)
+*/
+select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 1em;
+    font-family: inherit;
+    background-color: white;
+    /* 
+        background-color: Fondo blanco
+    */
+    cursor: pointer;
+    /* 
+        cursor: pointer - Cursor de mano al pasar el mouse
+    */
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+select:focus {
+    outline: none;
+    border-color: #fa709a;
+    box-shadow: 0 0 0 3px rgba(250, 112, 154, 0.1);
+}
+
+/* 
+    ESTILOS PARA TEXTAREA (ÁREA DE TEXTO)
+*/
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 1em;
+    font-family: inherit;
+    resize: vertical;
+    /* 
+        resize: vertical - Permite redimensionar solo verticalmente
+        Valores: none, both, horizontal, vertical
+    */
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #fa709a;
+    box-shadow: 0 0 0 3px rgba(250, 112, 154, 0.1);
+}
+
+/* 
+    ESTILOS PARA CHECKBOXES Y RADIO BUTTONS
+*/
+.opciones {
+    display: flex;
+    flex-direction: column;
+    /* 
+        flex-direction: column - Apila las opciones verticalmente
+    */
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.checkbox-label,
+.radio-label {
+    display: flex;
+    /* 
+        display: flex - Permite alinear el checkbox/radio con el texto
+    */
+    align-items: center;
+    /* 
+        align-items: center - Centra verticalmente
+    */
+    gap: 10px;
+    /* 
+        gap: Espacio entre el input y el texto
+    */
+    cursor: pointer;
+    /* 
+        cursor: pointer - Cursor de mano
+    */
+    font-weight: normal;
+    /* 
+        font-weight: normal - No en negrita
+    */
+    padding: 10px;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+}
+
+.checkbox-label:hover,
+.radio-label:hover {
+    background-color: #f8f9fa;
+    /* 
+        background-color: Fondo gris claro al pasar el mouse
+    */
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    /* 
+        width y height: Tamaño del checkbox/radio
+    */
+    cursor: pointer;
+    accent-color: #fa709a;
+    /* 
+        accent-color: Color del checkbox/radio cuando está seleccionado
+        Propiedad moderna de CSS
+    */
+}
+
+/* 
+    ESTILOS PARA RANGE (CONTROL DESLIZANTE)
+*/
+input[type="range"] {
+    width: 100%;
+    height: 8px;
+    /* 
+        height: Grosor del control deslizante
+    */
+    border-radius: 5px;
+    background: #ddd;
+    outline: none;
+    -webkit-appearance: none;
+    /* 
+        -webkit-appearance: none - Elimina el estilo por defecto del navegador
+    */
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    /* 
+        ::-webkit-slider-thumb - Estilo del "pulgar" del control deslizante
+        Prefijo -webkit- para navegadores basados en WebKit (Chrome, Safari)
+    */
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fa709a;
+    cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+    /* 
+        ::-moz-range-thumb - Estilo para Firefox
+    */
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fa709a;
+    cursor: pointer;
+    border: none;
+}
+
+.valor-rango {
+    display: inline-block;
+    margin-left: 10px;
+    font-weight: bold;
+    color: #fa709a;
+}
+
+/* 
+    ESTILOS PARA BOTONES
+*/
+button {
+    padding: 12px 30px;
+    /* 
+        padding: 12px vertical, 30px horizontal
+    */
+    border: none;
+    /* 
+        border: none - Sin borde
+    */
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    /* 
+        transition: all 0.3s - Transición para todas las propiedades
+    */
+}
+
+button[type="submit"] {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    /* 
+        background: Degradado para el botón de envío
+    */
+    color: white;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    /* 
+        transform: translateY(-2px) - Se mueve 2px hacia arriba
+    */
+    box-shadow: 0 4px 8px rgba(250, 112, 154, 0.3);
+    /* 
+        box-shadow: Sombra al pasar el mouse
+    */
+}
+
+button[type="reset"] {
+    background-color: #6c757d;
+    /* 
+        background-color: Gris para el botón de reset
+    */
+    color: white;
+}
+
+button[type="reset"]:hover {
+    background-color: #5a6268;
+    /* 
+        background-color: Gris más oscuro al pasar el mouse
+    */
+}
+
+/* 
+    CONTENEDOR DE BOTONES
+*/
+.botones {
+    display: flex;
+    gap: 15px;
+    /* 
+        gap: Espacio entre botones
+    */
+    margin-top: 20px;
+}
+
+/* 
+    CAMPO REQUERIDO
+*/
+.requerido {
+    color: #fa709a;
+    /* 
+        color: Asterisco en rosa para indicar campo obligatorio
+    */
+}
+
+input:required,
+select:required,
+textarea:required {
+    border-left: 4px solid #fa709a;
+    /* 
+        border-left: Borde izquierdo rosa para campos obligatorios
+    */
+}
+
+/* 
+    ESTILOS ESPECÍFICOS PARA FORMULARIOS
+*/
+
+/* Formulario básico */
+.formulario-basico {
+    max-width: 500px;
+}
+
+/* Formulario con select */
+.formulario-select {
+    max-width: 500px;
+}
+
+/* Formulario con opciones */
+.formulario-opciones {
+    max-width: 500px;
+}
+
+/* Formulario con textarea */
+.formulario-textarea {
+    max-width: 500px;
+}
+
+/* Formulario avanzado */
+.formulario-avanzado {
+    max-width: 500px;
+}
+
+.formulario-avanzado .campo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.formulario-avanzado label {
+    min-width: 150px;
+    /* 
+        min-width: Ancho mínimo para alinear los labels
+    */
+    margin-bottom: 0;
+}
+
+.formulario-avanzado input {
+    flex: 1;
+    /* 
+        flex: 1 - El input ocupa el espacio restante
+    */
+}
+
+/* Formulario completo */
+.formulario-completo {
+    max-width: 700px;
+}
+
+.formulario-completo h3 {
+    color: #fa709a;
+    margin-bottom: 25px;
+    font-size: 1.5em;
+    text-align: center;
+}
+
+/* 
+    SECCIÓN DE RESUMEN
+*/
+.resumen {
+    background-color: #f8f9fa;
+}
+
+.resumen ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.resumen li {
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: white;
+    border-left: 4px solid #fa709a;
+    border-radius: 4px;
+}
+
+.resumen strong {
+    color: #fa709a;
+}
+
+/* 
+    FOOTER
+*/
+footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 8px;
+}
+
+/* 
+    MEDIA QUERIES - RESPONSIVE
+*/
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    section {
+        padding: 20px;
+    }
+    
+    .formulario-avanzado .campo {
+        flex-direction: column;
+        /* 
+            flex-direction: column - Apila label e input verticalmente
+        */
+        align-items: flex-start;
+        /* 
+            align-items: flex-start - Alinea al inicio
+        */
+    }
+    
+    .formulario-avanzado label {
+        min-width: auto;
+        margin-bottom: 8px;
+    }
+    
+    .botones {
+        flex-direction: column;
+        /* 
+            Botones apilados verticalmente en móviles
+        */
+    }
+    
+    button {
+        width: 100%;
+        /* 
+            width: 100% - Botones ocupan todo el ancho
+        */
+    }
+}
+

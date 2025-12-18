@@ -1,0 +1,340 @@
+/* 
+    ARCHIVO: gridestilos.css
+    DESCRIPCIÓN: Estilos para la lección de CSS Grid (01-grid.html)
+    
+    CONCEPTOS QUE APRENDERÁS:
+    - CSS Grid Layout
+    - grid-template-columns y grid-template-rows
+    - gap (espaciado)
+    - grid-column y grid-row
+    - Unidades fr (fraction)
+    - Diseño responsive con Grid
+*/
+
+/* 
+    RESET BÁSICO:
+    Elimina márgenes y padding por defecto
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 
+    ESTILOS GENERALES DEL BODY:
+    Configuración base de la página
+*/
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+/* 
+    HEADER:
+    Cabecera de la página
+*/
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    /* 
+        linear-gradient: Crea un degradado lineal
+        135deg: Ángulo del degradado (135 grados)
+        #667eea y #764ba2: Colores del degradado
+    */
+    color: white;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 30px;
+    border-radius: 8px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+header nav {
+    margin-top: 20px;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    background-color: rgba(255, 255, 255, 0.2);
+    /* 
+        rgba: Color con transparencia
+        rgba(255, 255, 255, 0.2) = blanco al 20% de opacidad
+    */
+    padding: 10px 20px;
+    border-radius: 5px;
+    display: inline-block;
+    transition: background-color 0.3s;
+}
+
+header nav a:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 
+    MAIN:
+    Contenedor principal
+*/
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    /* 
+        margin: 0 auto - Centra el elemento horizontalmente
+        0 = sin margen vertical
+        auto = margen horizontal automático (centra)
+    */
+}
+
+/* 
+    SECTION:
+    Secciones del contenido
+*/
+section {
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    /* 
+        box-shadow: Crea una sombra
+        Sintaxis: offset-x offset-y blur-radius color
+        0 2px 10px = sombra 2px abajo, difuminada 10px
+    */
+}
+
+section h2 {
+    color: #667eea;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+
+/* 
+    EJEMPLO 1: GRID BÁSICO
+    Grid con 3 columnas iguales
+*/
+.grid-basico {
+    display: grid;
+    /* 
+        display: grid - Activa el modo Grid Layout
+        Los hijos directos se convierten en elementos de la cuadrícula
+    */
+    grid-template-columns: repeat(3, 1fr);
+    /* 
+        grid-template-columns: Define las columnas del grid
+        repeat(3, 1fr) = crea 3 columnas, cada una de 1fr (fracción igual)
+        1fr = una fracción del espacio disponible
+    */
+    gap: 15px;
+    /* 
+        gap: Espacio entre elementos del grid
+        Equivale a grid-gap (versión antigua)
+    */
+}
+
+/* 
+    EJEMPLO 2: GRID CON TAMAÑOS DIFERENTES
+    Columnas con diferentes anchos usando fr
+*/
+.grid-tamaños {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    /* 
+        1fr 2fr 1fr = 3 columnas:
+        - Primera: 1 fracción
+        - Segunda: 2 fracciones (el doble de ancho)
+        - Tercera: 1 fracción
+        Total: 4 fracciones, la segunda ocupa la mitad
+    */
+    gap: 15px;
+}
+
+/* 
+    EJEMPLO 3: GRID CON GAP
+    Espaciado más grande entre elementos
+*/
+.grid-gap {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* 
+        repeat(2, 1fr) = 2 columnas iguales
+    */
+    gap: 30px;
+    /* 
+        gap: 30px - Espacio de 30px entre elementos
+        Se aplica tanto horizontal como verticalmente
+    */
+}
+
+/* 
+    EJEMPLO 4: GRID CON ELEMENTOS QUE OCUPAN MÚLTIPLES CELDAS
+    Usando grid-column y grid-row
+*/
+.grid-multiples {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 100px);
+    /* 
+        grid-template-rows: Define las filas del grid
+        repeat(3, 100px) = 3 filas, cada una de 100px de alto
+    */
+    gap: 15px;
+}
+
+.item-grande {
+    grid-column: 1 / 3;
+    /* 
+        grid-column: Controla qué columnas ocupa el elemento
+        1 / 3 = desde la columna 1 hasta la 3 (ocupa 2 columnas)
+        Sintaxis: inicio / fin
+    */
+    grid-row: 1 / 3;
+    /* 
+        grid-row: Controla qué filas ocupa el elemento
+        1 / 3 = desde la fila 1 hasta la 3 (ocupa 2 filas)
+    */
+}
+
+/* 
+    EJEMPLO 5: GRID RESPONSIVE
+    Se adapta al tamaño de la pantalla usando auto-fit y minmax
+*/
+.grid-responsive {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* 
+        repeat(auto-fit, minmax(200px, 1fr)):
+        - auto-fit: Ajusta automáticamente el número de columnas
+        - minmax(200px, 1fr): Cada columna mínimo 200px, máximo 1fr
+        - Si hay espacio, crea más columnas
+        - Si no hay espacio, las columnas se hacen más pequeñas (mínimo 200px)
+    */
+    gap: 15px;
+}
+
+/* 
+    ESTILOS PARA LOS ITEMS DEL GRID
+    Aplicados a todos los elementos .item
+*/
+.item {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 1.2em;
+    font-weight: bold;
+    /* 
+        font-weight: bold - Texto en negrita
+    */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    /* 
+        transition: Crea animaciones suaves
+        transform 0.3s = transición de 0.3 segundos para transformaciones
+    */
+}
+
+.item:hover {
+    transform: translateY(-5px);
+    /* 
+        transform: translateY(-5px) - Mueve el elemento 5px hacia arriba
+        Efecto visual al pasar el mouse
+    */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    /* 
+        Sombra más pronunciada al pasar el mouse
+    */
+}
+
+/* 
+    SECCIÓN DE RESUMEN
+    Estilos para la lista de propiedades
+*/
+.resumen {
+    background-color: #f8f9fa;
+    /* 
+        Color de fondo gris muy claro
+    */
+}
+
+.resumen ul {
+    list-style: none;
+    /* 
+        list-style: none - Elimina los puntos de la lista
+    */
+    padding-left: 0;
+}
+
+.resumen li {
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: white;
+    border-left: 4px solid #667eea;
+    /* 
+        border-left: Borde izquierdo de 4px sólido
+    */
+    border-radius: 4px;
+}
+
+.resumen strong {
+    color: #667eea;
+    /* 
+        Color para el texto en negrita
+    */
+}
+
+/* 
+    FOOTER
+    Pie de página
+*/
+footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 8px;
+}
+
+/* 
+    MEDIA QUERIES - DISEÑO RESPONSIVE
+    Ajusta los estilos según el tamaño de la pantalla
+*/
+@media (max-width: 768px) {
+    /* 
+        @media: Regla para aplicar estilos en condiciones específicas
+        (max-width: 768px) = cuando el ancho es máximo 768px (tablets/móviles)
+    */
+    
+    .grid-basico,
+    .grid-tamaños,
+    .grid-multiples {
+        grid-template-columns: 1fr;
+        /* 
+            En pantallas pequeñas, una sola columna
+        */
+    }
+    
+    .item-grande {
+        grid-column: 1;
+        /* 
+            El item grande ocupa solo una columna en móviles
+        */
+        grid-row: 1;
+    }
+    
+    body {
+        padding: 10px;
+        /* 
+            Menos padding en móviles
+        */
+    }
+}
+

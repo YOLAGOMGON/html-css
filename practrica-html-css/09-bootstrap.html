@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 9: Bootstrap</title>
+    <!-- 
+        Bootstrap CDN - Enlaza Bootstrap desde internet
+    -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 
+        href: URL del archivo CSS de Bootstrap
+        rel="stylesheet": Indica que es una hoja de estilos
+    -->
+    <link rel="stylesheet" href="estilos/bootstrapestilos.css">
+</head>
+<body>
+    <!-- 
+        LECCIÓN 9: BOOTSTRAP
+        
+        Bootstrap es un framework CSS que proporciona componentes pre-estilizados
+        y un sistema de grid responsive. Facilita el desarrollo rápido de
+        interfaces modernas y adaptables.
+        
+        CONCEPTOS PRINCIPALES:
+        - Sistema de Grid (12 columnas)
+        - Componentes: botones, cards, navbar, forms, etc.
+        - Utilidades: colores, espaciado, flexbox, etc.
+        - Clases responsive: sm, md, lg, xl, xxl
+        - Container y Container-fluid
+    -->
+    
+    <header class="bg-primary text-white text-center py-5 mb-4">
+        <!-- 
+            Clases de Bootstrap:
+            - bg-primary: Fondo azul primario
+            - text-white: Texto blanco
+            - text-center: Texto centrado
+            - py-5: Padding vertical 5 (grande)
+            - mb-4: Margin bottom 4 (medio)
+        -->
+        <div class="container">
+            <!-- 
+                <div class="container">: Contenedor con ancho máximo y centrado
+                Bootstrap proporciona diferentes anchos según el tamaño de pantalla
+            -->
+            <h1 class="display-4">Lección 9: Bootstrap</h1>
+            <!-- 
+                display-4: Tamaño de título grande
+            -->
+            <p class="lead">Aprende a usar Bootstrap, el framework CSS más popular</p>
+            <!-- 
+                lead: Clase para texto destacado (más grande)
+            -->
+            <nav class="mt-3">
+                <!-- 
+                    mt-3: Margin top 3 (pequeño)
+                -->
+                <a href="index.html" class="btn btn-light me-2">← Volver al índice</a>
+                <!-- 
+                    btn btn-light: Botón con estilo claro
+                    me-2: Margin end (derecha) 2
+                -->
+                <a href="08-iframe.html" class="btn btn-light">← Lección anterior</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 
+            container: Contenedor principal con ancho máximo
+        -->
+        <section class="mb-5">
+            <!-- 
+                mb-5: Margin bottom 5 (grande)
+            -->
+            <div class="card">
+                <!-- 
+                    <div class="card">: Componente card de Bootstrap
+                    Proporciona un contenedor con borde y sombra
+                -->
+                <div class="card-body">
+                    <!-- 
+                        card-body: Contenido principal de la card
+                    -->
+                    <h2 class="card-title">¿Qué es Bootstrap?</h2>
+                    <!-- 
+                        card-title: Título dentro de la card
+                    -->
+                    <p class="card-text">
+                        Bootstrap es un framework CSS open-source que proporciona
+                        componentes pre-estilizados y un sistema de grid responsive.
+                        Facilita el desarrollo rápido de interfaces modernas sin
+                        escribir CSS desde cero.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 1: Sistema de Grid
+            Grid de 12 columnas de Bootstrap
+        -->
+        <section class="mb-5">
+            <h2 class="mb-4">Ejemplo 1: Sistema de Grid (12 columnas)</h2>
+            <div class="row">
+                <!-- 
+                    <div class="row">: Fila del grid
+                    Contiene las columnas
+                -->
+                <div class="col-md-4">
+                    <!-- 
+                        col-md-4: Columna que ocupa 4 de 12 en pantallas medianas y superiores
+                        En móviles: ocupa todo el ancho
+                        md = medium (tablets y superiores)
+                    -->
+                    <div class="card bg-primary text-white">
+                        <div class="card-body">
+                            <h5>Columna 1</h5>
+                            <p>Ocupa 4 columnas</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-success text-white">
+                        <div class="card-body">
+                            <h5>Columna 2</h5>
+                            <p>Ocupa 4 columnas</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-warning text-white">
+                        <div class="card-body">
+                            <h5>Columna 3</h5>
+                            <p>Ocupa 4 columnas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 2: Botones de Bootstrap
+            Diferentes estilos de botones
+        -->
+        <section class="mb-5">
+            <h2 class="mb-4">Ejemplo 2: Botones de Bootstrap</h2>
+            <div class="d-flex flex-wrap gap-2">
+                <!-- 
+                    d-flex: Display flex
+                    flex-wrap: Envuelve elementos
+                    gap-2: Espacio entre elementos (pequeño)
+                -->
+                <button class="btn btn-primary">Primario</button>
+                <!-- 
+                    btn btn-primary: Botón con estilo primario (azul)
+                -->
+                <button class="btn btn-secondary">Secundario</button>
+                <button class="btn btn-success">Éxito</button>
+                <button class="btn btn-danger">Peligro</button>
+                <button class="btn btn-warning">Advertencia</button>
+                <button class="btn btn-info">Info</button>
+                <button class="btn btn-light">Claro</button>
+                <button class="btn btn-dark">Oscuro</button>
+                <button class="btn btn-outline-primary">Outline Primario</button>
+                <!-- 
+                    btn-outline-primary: Botón con borde y sin fondo
+                -->
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 3: Cards
+            Componente card de Bootstrap
+        -->
+        <section class="mb-5">
+            <h2 class="mb-4">Ejemplo 3: Cards (Tarjetas)</h2>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Imagen">
+                        <!-- 
+                            card-img-top: Imagen en la parte superior de la card
+                        -->
+                        <div class="card-body">
+                            <h5 class="card-title">Título de la Card</h5>
+                            <p class="card-text">Descripción de la card con texto explicativo.</p>
+                            <a href="#" class="btn btn-primary">Ver más</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Card sin imagen</h5>
+                            <p class="card-text">Card simple sin imagen de fondo.</p>
+                            <a href="#" class="btn btn-secondary">Acción</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card border-primary">
+                        <!-- 
+                            border-primary: Borde con color primario
+                        -->
+                        <div class="card-body">
+                            <h5 class="card-title">Card con borde</h5>
+                            <p class="card-text">Card con borde de color personalizado.</p>
+                            <a href="#" class="btn btn-outline-primary">Ver más</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 4: Formularios
+            Formularios estilizados con Bootstrap
+        -->
+        <section class="mb-5">
+            <h2 class="mb-4">Ejemplo 4: Formularios de Bootstrap</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <form>
+                        <div class="mb-3">
+                            <!-- 
+                                mb-3: Margin bottom 3
+                            -->
+                            <label for="nombre" class="form-label">Nombre</label>
+                            <!-- 
+                                form-label: Etiqueta de formulario
+                            -->
+                            <input type="text" class="form-control" id="nombre" placeholder="Ingresa tu nombre">
+                            <!-- 
+                                form-control: Input estilizado de Bootstrap
+                            -->
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" placeholder="tu@email.com">
+                        </div>
+                        <div class="mb-3">
+                            <label for="mensaje" class="form-label">Mensaje</label>
+                            <textarea class="form-control" id="mensaje" rows="3" placeholder="Escribe tu mensaje"></textarea>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <!-- 
+                                form-check: Contenedor para checkbox/radio
+                            -->
+                            <input type="checkbox" class="form-check-input" id="acepto">
+                            <label class="form-check-label" for="acepto">
+                                Acepto los términos
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 5: Navbar
+            Barra de navegación de Bootstrap
+        -->
+        <section class="mb-5">
+            <h2 class="mb-4">Ejemplo 5: Navbar (Barra de Navegación)</h2>
+            <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+                <!-- 
+                    navbar: Componente navbar
+                    navbar-expand-lg: Se expande en pantallas grandes
+                    navbar-dark: Texto claro para fondo oscuro
+                    bg-dark: Fondo oscuro
+                -->
+                <div class="container-fluid">
+                    <!-- 
+                        container-fluid: Contenedor de ancho completo
+                    -->
+                    <a class="navbar-brand" href="#">Mi Sitio</a>
+                    <!-- 
+                        navbar-brand: Logo o marca del sitio
+                    -->
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                        <!-- 
+                            navbar-toggler: Botón hamburguesa para móviles
+                            data-bs-toggle: Bootstrap 5 usa data-bs-*
+                        -->
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <!-- 
+                            collapse navbar-collapse: Menú colapsable
+                        -->
+                        <ul class="navbar-nav">
+                            <!-- 
+                                navbar-nav: Lista de navegación
+                            -->
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#">Inicio</a>
+                                <!-- 
+                                    nav-link: Enlace de navegación
+                                    active: Indica página actual
+                                -->
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Servicios</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Productos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Contacto</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </section>
+
+        <!-- 
+            Ejemplo 6: Alertas
+            Mensajes de alerta
+        -->
+        <section class="mb-5">
+            <h2 class="mb-4">Ejemplo 6: Alertas</h2>
+            <div class="alert alert-primary" role="alert">
+                <!-- 
+                    alert alert-primary: Alerta con estilo primario
+                -->
+                Esta es una alerta primaria.
+            </div>
+            <div class="alert alert-success" role="alert">
+                Esta es una alerta de éxito.
+            </div>
+            <div class="alert alert-danger" role="alert">
+                Esta es una alerta de peligro.
+            </div>
+            <div class="alert alert-warning" role="alert">
+                Esta es una alerta de advertencia.
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 7: Utilidades Responsive
+            Clases responsive de Bootstrap
+        -->
+        <section class="mb-5">
+            <h2 class="mb-4">Ejemplo 7: Utilidades Responsive</h2>
+            <div class="row">
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-3">
+                    <!-- 
+                        col-12: Ocupa 12 columnas en móviles (todo el ancho)
+                        col-sm-6: 6 columnas en pantallas pequeñas (tablets)
+                        col-md-4: 4 columnas en pantallas medianas
+                        col-lg-3: 3 columnas en pantallas grandes
+                    -->
+                    <div class="card bg-info text-white">
+                        <div class="card-body">
+                            <h5>Responsive</h5>
+                            <p>Se adapta al tamaño</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-3">
+                    <div class="card bg-warning text-white">
+                        <div class="card-body">
+                            <h5>Flexible</h5>
+                            <p>Grid adaptable</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-3">
+                    <div class="card bg-success text-white">
+                        <div class="card-body">
+                            <h5>Rápido</h5>
+                            <p>Desarrollo ágil</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-3">
+                    <div class="card bg-danger text-white">
+                        <div class="card-body">
+                            <h5>Fácil</h5>
+                            <p>Clases simples</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 8: Lista de Grupo
+            Listas estilizadas
+        -->
+        <section class="mb-5">
+            <h2 class="mb-4">Ejemplo 8: Lista de Grupo</h2>
+            <ul class="list-group">
+                <!-- 
+                    list-group: Lista estilizada de Bootstrap
+                -->
+                <li class="list-group-item">Elemento 1</li>
+                <!-- 
+                    list-group-item: Elemento de la lista
+                -->
+                <li class="list-group-item active">Elemento 2 (activo)</li>
+                <!-- 
+                    active: Elemento activo
+                -->
+                <li class="list-group-item">Elemento 3</li>
+                <li class="list-group-item disabled">Elemento 4 (deshabilitado)</li>
+                <!-- 
+                    disabled: Elemento deshabilitado
+                -->
+            </ul>
+        </section>
+
+        <!-- 
+            Ejemplo 9: Badges y Tags
+            Etiquetas y badges
+        -->
+        <section class="mb-5">
+            <h2 class="mb-4">Ejemplo 9: Badges (Etiquetas)</h2>
+            <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-primary">Primario</span>
+                <!-- 
+                    badge bg-primary: Badge con fondo primario
+                -->
+                <span class="badge bg-secondary">Secundario</span>
+                <span class="badge bg-success">Éxito</span>
+                <span class="badge bg-danger">Peligro</span>
+                <span class="badge bg-warning text-dark">Advertencia</span>
+                <span class="badge bg-info">Info</span>
+                <span class="badge rounded-pill bg-primary">Pill</span>
+                <!-- 
+                    rounded-pill: Badge con forma de píldora
+                -->
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 10: Grid Completo
+            Combinando todas las técnicas
+        -->
+        <section class="mb-5">
+            <h2 class="mb-4">Ejemplo 10: Layout Completo con Bootstrap</h2>
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Contenido Principal</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>Este es el contenido principal usando 8 columnas.</p>
+                            <p>Bootstrap facilita la creación de layouts profesionales.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header bg-secondary text-white">
+                            <h5 class="mb-0">Sidebar</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>Sidebar con 4 columnas.</p>
+                            <ul class="list-group">
+                                <li class="list-group-item">Enlace 1</li>
+                                <li class="list-group-item">Enlace 2</li>
+                                <li class="list-group-item">Enlace 3</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card bg-light mb-5">
+            <div class="card-body">
+                <h2 class="card-title">Resumen de Bootstrap</h2>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>Sistema Grid:</strong> 12 columnas responsive</li>
+                    <li class="list-group-item"><strong>Componentes:</strong> Cards, botones, formularios, navbar, etc.</li>
+                    <li class="list-group-item"><strong>Utilidades:</strong> Espaciado, colores, flexbox, etc.</li>
+                    <li class="list-group-item"><strong>Breakpoints:</strong> sm, md, lg, xl, xxl</li>
+                    <li class="list-group-item"><strong>Container:</strong> container y container-fluid</li>
+                    <li class="list-group-item"><strong>Ventajas:</strong> Rápido, responsive, consistente, extensible</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">Lección 9 de 9 - Bootstrap</p>
+            <p class="small mt-2">Guía de Aprendizaje HTML y CSS</p>
+        </div>
+    </footer>
+
+    <!-- 
+        Bootstrap JavaScript (opcional, para componentes interactivos)
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 
+        Este script es necesario para componentes como navbar toggler, modales, etc.
+    -->
+</body>
+</html>
+

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 5: Listas Interactivas</title>
+    <link rel="stylesheet" href="estilos/listasestilos.css">
+</head>
+<body>
+    <!-- 
+        LECCIÓN 5: LISTAS INTERACTIVAS
+        
+        Las listas HTML permiten organizar información de forma estructurada.
+        Pueden ser ordenadas, desordenadas, de definición, y pueden tener
+        estilos interactivos con CSS.
+        
+        CONCEPTOS PRINCIPALES:
+        - <ul>: Lista desordenada (unordered list)
+        - <ol>: Lista ordenada (ordered list)
+        - <li>: Elemento de lista (list item)
+        - <dl>: Lista de definición (definition list)
+        - <dt>: Término de definición (definition term)
+        - <dd>: Descripción de definición (definition description)
+        - Estilos de listas: list-style-type, list-style-position
+    -->
+    
+    <header>
+        <h1>Lección 5: Listas Interactivas</h1>
+        <p>Aprende a crear y estilizar listas HTML de diferentes tipos</p>
+        <nav>
+            <a href="index.html">← Volver al índice</a>
+            <a href="04-formularios.html">← Lección anterior</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="explicacion">
+            <h2>¿Qué son las Listas HTML?</h2>
+            <p>
+                Las listas HTML permiten organizar información de forma estructurada.
+                Hay tres tipos principales: listas desordenadas (ul), listas ordenadas (ol)
+                y listas de definición (dl). Con CSS podemos hacerlas interactivas y atractivas.
+            </p>
+        </section>
+
+        <!-- 
+            Ejemplo 1: Lista Desordenada Básica
+            Lista con viñetas
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 1: Lista Desordenada Básica</h2>
+            <ul class="lista-basica">
+                <!-- 
+                    <ul>: Lista desordenada (unordered list)
+                    Los elementos se muestran con viñetas por defecto
+                -->
+                <li>Primer elemento</li>
+                <!-- 
+                    <li>: Elemento de lista (list item)
+                -->
+                <li>Segundo elemento</li>
+                <li>Tercer elemento</li>
+                <li>Cuarto elemento</li>
+            </ul>
+        </section>
+
+        <!-- 
+            Ejemplo 2: Lista Ordenada
+            Lista numerada
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 2: Lista Ordenada</h2>
+            <ol class="lista-ordenada">
+                <!-- 
+                    <ol>: Lista ordenada (ordered list)
+                    Los elementos se numeran automáticamente
+                -->
+                <li>Primer paso</li>
+                <li>Segundo paso</li>
+                <li>Tercer paso</li>
+                <li>Cuarto paso</li>
+            </ol>
+        </section>
+
+        <!-- 
+            Ejemplo 3: Lista Anidada
+            Lista dentro de otra lista
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 3: Lista Anidada</h2>
+            <ul class="lista-anidada">
+                <li>Elemento principal 1
+                    <ul>
+                        <!-- 
+                            Lista anidada: lista dentro de otra lista
+                        -->
+                        <li>Subelemento 1.1</li>
+                        <li>Subelemento 1.2</li>
+                    </ul>
+                </li>
+                <li>Elemento principal 2
+                    <ul>
+                        <li>Subelemento 2.1</li>
+                        <li>Subelemento 2.2</li>
+                        <li>Subelemento 2.3</li>
+                    </ul>
+                </li>
+                <li>Elemento principal 3</li>
+            </ul>
+        </section>
+
+        <!-- 
+            Ejemplo 4: Lista de Definición
+            Términos y sus definiciones
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 4: Lista de Definición</h2>
+            <dl class="lista-definicion">
+                <!-- 
+                    <dl>: Lista de definición (definition list)
+                    Se usa para términos y sus definiciones
+                -->
+                <dt>HTML</dt>
+                <!-- 
+                    <dt>: Término de definición (definition term)
+                -->
+                <dd>HyperText Markup Language - Lenguaje de marcado para crear páginas web</dd>
+                <!-- 
+                    <dd>: Descripción de definición (definition description)
+                -->
+                <dt>CSS</dt>
+                <dd>Cascading Style Sheets - Lenguaje para estilizar páginas web</dd>
+                <dt>JavaScript</dt>
+                <dd>Lenguaje de programación para hacer páginas web interactivas</dd>
+            </dl>
+        </section>
+
+        <!-- 
+            Ejemplo 5: Lista con Iconos Personalizados
+            Viñetas personalizadas con CSS
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 5: Lista con Iconos Personalizados</h2>
+            <ul class="lista-iconos">
+                <li>Elemento con icono personalizado 1</li>
+                <li>Elemento con icono personalizado 2</li>
+                <li>Elemento con icono personalizado 3</li>
+                <li>Elemento con icono personalizado 4</li>
+            </ul>
+        </section>
+
+        <!-- 
+            Ejemplo 6: Lista Interactiva con Hover
+            Efectos al pasar el mouse
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 6: Lista Interactiva con Hover</h2>
+            <ul class="lista-interactiva">
+                <li>Pasa el mouse sobre mí</li>
+                <li>Observa el efecto</li>
+                <li>Interactivo y atractivo</li>
+                <li>Fácil de implementar</li>
+            </ul>
+        </section>
+
+        <!-- 
+            Ejemplo 7: Lista de Tarjetas
+            Cada elemento como una tarjeta
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 7: Lista de Tarjetas</h2>
+            <ul class="lista-tarjetas">
+                <li>
+                    <h3>Tarjeta 1</h3>
+                    <p>Contenido de la tarjeta 1 con información relevante.</p>
+                </li>
+                <li>
+                    <h3>Tarjeta 2</h3>
+                    <p>Contenido de la tarjeta 2 con información relevante.</p>
+                </li>
+                <li>
+                    <h3>Tarjeta 3</h3>
+                    <p>Contenido de la tarjeta 3 con información relevante.</p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 
+            Ejemplo 8: Lista de Navegación
+            Lista usada como menú de navegación
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 8: Lista de Navegación</h2>
+            <nav>
+                <ul class="lista-navegacion">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </section>
+
+        <!-- 
+            Ejemplo 9: Lista con Contadores CSS
+            Numeración personalizada con CSS
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 9: Lista con Contadores CSS</h2>
+            <ol class="lista-contadores">
+                <li>Elemento con contador personalizado</li>
+                <li>Elemento con contador personalizado</li>
+                <li>Elemento con contador personalizado</li>
+                <li>Elemento con contador personalizado</li>
+            </ol>
+        </section>
+
+        <!-- 
+            Ejemplo 10: Lista Completa Combinada
+            Combinando diferentes estilos
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 10: Lista Completa Combinada</h2>
+            <ul class="lista-completa">
+                <li>
+                    <strong>Elemento destacado 1</strong>
+                    <p>Descripción del elemento destacado con más información.</p>
+                </li>
+                <li>
+                    <strong>Elemento destacado 2</strong>
+                    <p>Descripción del elemento destacado con más información.</p>
+                </li>
+                <li>
+                    <strong>Elemento destacado 3</strong>
+                    <p>Descripción del elemento destacado con más información.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section class="resumen">
+            <h2>Resumen de Tipos de Listas</h2>
+            <ul>
+                <li><strong>&lt;ul&gt;</strong> - Lista desordenada (viñetas)</li>
+                <li><strong>&lt;ol&gt;</strong> - Lista ordenada (numerada)</li>
+                <li><strong>&lt;li&gt;</strong> - Elemento de lista</li>
+                <li><strong>&lt;dl&gt;</strong> - Lista de definición</li>
+                <li><strong>&lt;dt&gt;</strong> - Término de definición</li>
+                <li><strong>&lt;dd&gt;</strong> - Descripción de definición</li>
+                <li><strong>Propiedades CSS:</strong> list-style-type, list-style-position, list-style-image</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Lección 5 de 9 - Listas Interactivas</p>
+    </footer>
+</body>
+</html>
+

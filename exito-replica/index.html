@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- 
+        META TAGS BÁSICOS
+        Estos tags proporcionan información sobre el documento HTML
+    -->
+    <meta charset="UTF-8">
+    <!-- 
+        charset="UTF-8": Define la codificación de caracteres
+        Permite usar caracteres especiales y acentos correctamente
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 
+        viewport: Esencial para diseño responsive
+        width=device-width: Ancho igual al ancho del dispositivo
+        initial-scale=1.0: Sin zoom inicial
+        Sin esto, los móviles mostrarían la página como si fuera escritorio
+    -->
+    <meta name="description" content="Réplica de la página de Éxito - Tienda en línea">
+    <!-- 
+        description: Descripción para motores de búsqueda (SEO)
+    -->
+    <title>Éxito - Tienda en Línea</title>
+    <!-- 
+        title: Título que aparece en la pestaña del navegador
+    -->
+    <link rel="stylesheet" href="estilos.css">
+    <!-- 
+        link rel="stylesheet": Enlaza el archivo CSS externo
+        href="estilos.css": Ruta al archivo de estilos
+    -->
+</head>
+<body>
+    <!-- 
+        ============================================
+        HEADER - CABECERA DE LA PÁGINA
+        ============================================
+        El header contiene el logo, búsqueda, cuenta y carrito
+        Usamos <header> porque es semántico (indica que es la cabecera)
+    -->
+    <header class="header-principal">
+        <!-- 
+            class="header-principal": Clase para aplicar estilos específicos
+            Las clases permiten reutilizar estilos y mantener el código organizado
+        -->
+        
+        <!-- 
+            CONTENEDOR PRINCIPAL DEL HEADER
+            Usamos un contenedor para limitar el ancho y centrar el contenido
+        -->
+        <div class="container">
+            <!-- 
+                class="container": Clase reutilizable para contenedores con ancho máximo
+                Esto evita que el contenido se extienda demasiado en pantallas grandes
+            -->
+            
+            <!-- 
+                FILA SUPERIOR DEL HEADER
+                Contiene: Logo, búsqueda, cuenta y carrito
+            -->
+            <div class="header-top">
+                <!-- 
+                    class="header-top": Agrupa los elementos superiores del header
+                    Usamos flexbox para alinear horizontalmente
+                -->
+                
+                <!-- 
+                    LOGO
+                    El logo es un enlace que lleva al inicio
+                -->
+                <div class="logo">
+                    <!-- 
+                        <a href="#": Enlace al inicio
+                        Usamos # porque es una réplica, no un sitio real
+                    -->
+                    <a href="#" class="logo-link">
+                        <!-- 
+                            class="logo-link": Para estilizar el enlace del logo
+                        -->
+                        <span class="logo-texto">ÉXITO</span>
+                        <!-- 
+                            <span>: Elemento inline genérico
+                            Usado para aplicar estilos a parte del texto
+                            class="logo-texto": Estilos específicos para el texto del logo
+                        -->
+                    </a>
+                </div>
+                
+                <!-- 
+                    BARRA DE BÚSQUEDA
+                    Campo de búsqueda para productos
+                -->
+                <div class="busqueda">
+                    <!-- 
+                        class="busqueda": Contenedor para el campo de búsqueda
+                    -->
+                    <form class="form-busqueda">
+                        <!-- 
+                            <form>: Formulario para enviar la búsqueda
+                            En un sitio real, esto enviaría los datos al servidor
+                        -->
+                        <input 
+                            type="text" 
+                            class="input-busqueda" 
+                            placeholder="Buscar productos..."
+                            aria-label="Buscar productos">
+                        <!-- 
+                            type="text": Campo de texto
+                            class="input-busqueda": Estilos específicos
+                            placeholder: Texto de ejemplo que desaparece al escribir
+                            aria-label: Para accesibilidad (lectores de pantalla)
+                        -->
+                        <button type="submit" class="btn-buscar" aria-label="Buscar">
+                            <!-- 
+                                type="submit": Botón que envía el formulario
+                                aria-label: Descripción para accesibilidad
+                            -->
+                            🔍
+                            <!-- 
+                                Emoji como icono (en producción usarías un icono real)
+                            -->
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- 
+                    ACCIONES DEL USUARIO
+                    Cuenta y carrito de compras
+                -->
+                <div class="acciones-usuario">
+                    <!-- 
+                        class="acciones-usuario": Agrupa los botones de acción
+                        Flexbox para alinearlos horizontalmente
+                    -->
+                    <a href="#" class="btn-accion" aria-label="Mi cuenta">
+                        <!-- 
+                            <a>: Enlace estilizado como botón
+                            aria-label: Para accesibilidad
+                        -->
+                        <span class="icono">👤</span>
+                        <span class="texto-accion">Mi cuenta</span>
+                        <!-- 
+                            Separamos icono y texto para poder estilizarlos independientemente
+                        -->
+                    </a>
+                    <a href="#" class="btn-accion btn-carrito" aria-label="Carrito de compras">
+                        <span class="icono">🛒</span>
+                        <span class="texto-accion">Carrito</span>
+                        <span class="badge-carrito">0</span>
+                        <!-- 
+                            badge-carrito: Contador de productos en el carrito
+                            En producción, esto se actualizaría con JavaScript
+                        -->
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 
+                MENÚ DE NAVEGACIÓN PRINCIPAL
+                Categorías principales de productos
+            -->
+            <nav class="menu-principal">
+                <!-- 
+                    <nav>: Elemento semántico para navegación
+                    Mejora la accesibilidad y el SEO
+                -->
+                <ul class="menu-lista">
+                    <!-- 
+                        <ul>: Lista desordenada
+                        class="menu-lista": Para estilizar la lista
+                    -->
+                    <li class="menu-item">
+                        <!-- 
+                            <li>: Elemento de lista
+                            class="menu-item": Estilos para cada item
+                        -->
+                        <a href="#" class="menu-link activo">Inicio</a>
+                        <!-- 
+                            class="activo": Indica la página actual
+                            Se aplica diferente estilo visual
+                        -->
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">Mercado</a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">Moda</a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">Navidad</a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">Ofertas y promociones</a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">Disfruta envío gratis</a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link">Vende con nosotros</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 
+        ============================================
+        HERO SECTION - BANNER PRINCIPAL
+        ============================================
+        Sección destacada con promociones o productos principales
+    -->
+    <section class="hero">
+        <!-- 
+            <section>: Elemento semántico para secciones temáticas
+            class="hero": Sección hero (banner principal)
+        -->
+        <div class="container">
+            <div class="hero-contenido">
+                <!-- 
+                    class="hero-contenido": Contenido del banner
+                    Centrado y con estilos llamativos
+                -->
+                <h1 class="hero-titulo">Bienvenido a Éxito</h1>
+                <!-- 
+                    <h1>: Título principal (solo uno por página)
+                    Importante para SEO
+                -->
+                <p class="hero-texto">Más de 400 mil productos a tu alcance</p>
+                <a href="#" class="btn-hero">Explorar productos</a>
+                <!-- 
+                    class="btn-hero": Botón destacado del hero
+                -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+        ============================================
+        SECCIÓN DE CATEGORÍAS
+        ============================================
+        Grid con las categorías principales de productos
+    -->
+    <section class="categorias">
+        <!-- 
+            class="categorias": Sección de categorías
+        -->
+        <div class="container">
+            <h2 class="seccion-titulo">Categorías destacadas</h2>
+            <!-- 
+                <h2>: Subtítulo de sección
+                class="seccion-titulo": Estilos consistentes para títulos
+            -->
+            
+            <div class="categorias-grid">
+                <!-- 
+                    class="categorias-grid": Grid para mostrar categorías
+                    Usamos CSS Grid para crear un layout de columnas
+                -->
+                
+                <!-- 
+                    TARJETA DE CATEGORÍA
+                    Cada categoría es una tarjeta clickeable
+                -->
+                <a href="#" class="categoria-card">
+                    <!-- 
+                        <a>: Enlace completo de la tarjeta
+                        class="categoria-card": Estilos de tarjeta
+                    -->
+                    <div class="categoria-icono">📺</div>
+                    <!-- 
+                        class="categoria-icono": Icono de la categoría
+                        En producción usarías un icono SVG o imagen
+                    -->
+                    <h3 class="categoria-titulo">Televisores</h3>
+                    <!-- 
+                        <h3>: Título de la categoría
+                    -->
+                </a>
+                
+                <!-- 
+                    Repetimos la estructura para cada categoría
+                    Esto mantiene consistencia en el código
+                -->
+                <a href="#" class="categoria-card">
+                    <div class="categoria-icono">💻</div>
+                    <h3 class="categoria-titulo">Tablets</h3>
+                </a>
+                
+                <a href="#" class="categoria-card">
+                    <div class="categoria-icono">🛒</div>
+                    <h3 class="categoria-titulo">Mercado</h3>
+                </a>
+                
+                <a href="#" class="categoria-card">
+                    <div class="categoria-icono">🔌</div>
+                    <h3 class="categoria-titulo">Electrodomésticos</h3>
+                </a>
+                
+                <a href="#" class="categoria-card">
+                    <div class="categoria-icono">📱</div>
+                    <h3 class="categoria-titulo">Celulares</h3>
+                </a>
+                
+                <a href="#" class="categoria-card">
+                    <div class="categoria-icono">👶</div>
+                    <h3 class="categoria-titulo">Bebés</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+        ============================================
+        SECCIÓN DE PRODUCTOS DESTACADOS
+        ============================================
+        Grid con productos en oferta o destacados
+    -->
+    <section class="productos">
+        <div class="container">
+            <h2 class="seccion-titulo">Productos destacados</h2>
+            
+            <div class="productos-grid">
+                <!-- 
+                    class="productos-grid": Grid para productos
+                    Similar a categorías pero con más información
+                -->
+                
+                <!-- 
+                    TARJETA DE PRODUCTO
+                    Cada producto tiene imagen, título, precio, etc.
+                -->
+                <article class="producto-card">
+                    <!-- 
+                        <article>: Elemento semántico para contenido independiente
+                        Cada producto es un artículo
+                    -->
+                    <div class="producto-imagen">
+                        <!-- 
+                            class="producto-imagen": Contenedor para la imagen
+                        -->
+                        <img src="https://via.placeholder.com/300x300" alt="Producto 1">
+                        <!-- 
+                            src: URL de la imagen (usamos placeholder para ejemplo)
+                            alt: Texto alternativo (importante para accesibilidad y SEO)
+                        -->
+                        <span class="producto-badge">Oferta</span>
+                        <!-- 
+                            class="producto-badge": Etiqueta de oferta/descuento
+                            Posicionado absolutamente sobre la imagen
+                        -->
+                    </div>
+                    <div class="producto-info">
+                        <!-- 
+                            class="producto-info": Información del producto
+                        -->
+                        <h3 class="producto-titulo">Producto destacado 1</h3>
+                        <p class="producto-descripcion">Descripción breve del producto</p>
+                        <div class="producto-precio">
+                            <!-- 
+                                class="producto-precio": Contenedor para precios
+                            -->
+                            <span class="precio-actual">$99.999</span>
+                            <!-- 
+                                class="precio-actual": Precio actual
+                            -->
+                            <span class="precio-anterior">$149.999</span>
+                            <!-- 
+                                class="precio-anterior": Precio tachado (antes del descuento)
+                            -->
+                        </div>
+                        <button class="btn-agregar-carrito">Agregar al carrito</button>
+                        <!-- 
+                            <button>: Botón para agregar al carrito
+                            En producción, esto ejecutaría JavaScript
+                        -->
+                    </div>
+                </article>
+                
+                <!-- 
+                    Repetimos la estructura para más productos
+                    En producción, esto se generaría dinámicamente
+                -->
+                <article class="producto-card">
+                    <div class="producto-imagen">
+                        <img src="https://via.placeholder.com/300x300" alt="Producto 2">
+                    </div>
+                    <div class="producto-info">
+                        <h3 class="producto-titulo">Producto destacado 2</h3>
+                        <p class="producto-descripcion">Descripción breve del producto</p>
+                        <div class="producto-precio">
+                            <span class="precio-actual">$79.999</span>
+                        </div>
+                        <button class="btn-agregar-carrito">Agregar al carrito</button>
+                    </div>
+                </article>
+                
+                <article class="producto-card">
+                    <div class="producto-imagen">
+                        <img src="https://via.placeholder.com/300x300" alt="Producto 3">
+                        <span class="producto-badge">Nuevo</span>
+                    </div>
+                    <div class="producto-info">
+                        <h3 class="producto-titulo">Producto destacado 3</h3>
+                        <p class="producto-descripcion">Descripción breve del producto</p>
+                        <div class="producto-precio">
+                            <span class="precio-actual">$129.999</span>
+                        </div>
+                        <button class="btn-agregar-carrito">Agregar al carrito</button>
+                    </div>
+                </article>
+                
+                <article class="producto-card">
+                    <div class="producto-imagen">
+                        <img src="https://via.placeholder.com/300x300" alt="Producto 4">
+                    </div>
+                    <div class="producto-info">
+                        <h3 class="producto-titulo">Producto destacado 4</h3>
+                        <p class="producto-descripcion">Descripción breve del producto</p>
+                        <div class="producto-precio">
+                            <span class="precio-actual">$59.999</span>
+                            <span class="precio-anterior">$89.999</span>
+                        </div>
+                        <button class="btn-agregar-carrito">Agregar al carrito</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+        ============================================
+        SECCIÓN DE BENEFICIOS
+        ============================================
+        Información sobre ventajas de comprar en Éxito
+    -->
+    <section class="beneficios">
+        <div class="container">
+            <div class="beneficios-grid">
+                <!-- 
+                    class="beneficios-grid": Grid para los beneficios
+                -->
+                
+                <div class="beneficio-item">
+                    <!-- 
+                        class="beneficio-item": Cada beneficio
+                    -->
+                    <div class="beneficio-icono">📦</div>
+                    <h3 class="beneficio-titulo">Más de 400 mil productos</h3>
+                    <p class="beneficio-texto">Amplia variedad de productos</p>
+                </div>
+                
+                <div class="beneficio-item">
+                    <div class="beneficio-icono">🔒</div>
+                    <h3 class="beneficio-titulo">Compras seguras</h3>
+                    <p class="beneficio-texto">Protección de tus datos</p>
+                </div>
+                
+                <div class="beneficio-item">
+                    <div class="beneficio-icono">⭐</div>
+                    <h3 class="beneficio-titulo">Acumulas Puntos Colombia</h3>
+                    <p class="beneficio-texto">Gana puntos en cada compra</p>
+                </div>
+                
+                <div class="beneficio-item">
+                    <div class="beneficio-icono">💳</div>
+                    <h3 class="beneficio-titulo">Paga en línea o en efectivo</h3>
+                    <p class="beneficio-texto">Múltiples formas de pago</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+        ============================================
+        FOOTER - PIE DE PÁGINA
+        ============================================
+        Información legal, enlaces y contacto
+    -->
+    <footer class="footer">
+        <!-- 
+            <footer>: Elemento semántico para el pie de página
+        -->
+        <div class="container">
+            <div class="footer-contenido">
+                <!-- 
+                    class="footer-contenido": Contenido principal del footer
+                    Usamos grid para organizar las columnas
+                -->
+                
+                <!-- 
+                    COLUMNA 1: Información de contacto
+                -->
+                <div class="footer-columna">
+                    <h4 class="footer-titulo">Contáctanos</h4>
+                    <!-- 
+                        <h4>: Título de la columna
+                    -->
+                    <ul class="footer-lista">
+                        <!-- 
+                            <ul>: Lista de enlaces
+                        -->
+                        <li><a href="#" class="footer-link">Centro de ayudas</a></li>
+                        <!-- 
+                            <li>: Elemento de lista
+                            <a>: Enlace
+                        -->
+                        <li><a href="#" class="footer-link">Preguntas frecuentes</a></li>
+                        <li><a href="#" class="footer-link">Contacto</a></li>
+                        <li><a href="#" class="footer-link">Escríbenos (PQRS)</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 
+                    COLUMNA 2: Información de la empresa
+                -->
+                <div class="footer-columna">
+                    <h4 class="footer-titulo">Nuestra compañía</h4>
+                    <ul class="footer-lista">
+                        <li><a href="#" class="footer-link">Grupo Éxito</a></li>
+                        <li><a href="#" class="footer-link">Fundación Éxito</a></li>
+                        <li><a href="#" class="footer-link">Ventas empresariales</a></li>
+                        <li><a href="#" class="footer-link">Datos compañía</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 
+                    COLUMNA 3: Información legal
+                -->
+                <div class="footer-columna">
+                    <h4 class="footer-titulo">Información legal</h4>
+                    <ul class="footer-lista">
+                        <li><a href="#" class="footer-link">Términos y condiciones</a></li>
+                        <li><a href="#" class="footer-link">Políticas de privacidad</a></li>
+                        <li><a href="#" class="footer-link">Autorización de tratamiento de datos</a></li>
+                        <li><a href="#" class="footer-link">Derecho de retracto</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 
+                    COLUMNA 4: Redes sociales y app
+                -->
+                <div class="footer-columna">
+                    <h4 class="footer-titulo">Síguenos</h4>
+                    <div class="footer-redes">
+                        <!-- 
+                            class="footer-redes": Contenedor para iconos de redes
+                        -->
+                        <a href="#" class="red-social" aria-label="Facebook">📘</a>
+                        <!-- 
+                            aria-label: Para accesibilidad
+                        -->
+                        <a href="#" class="red-social" aria-label="Instagram">📷</a>
+                        <a href="#" class="red-social" aria-label="Twitter">🐦</a>
+                        <a href="#" class="red-social" aria-label="YouTube">📺</a>
+                    </div>
+                    <div class="footer-app">
+                        <!-- 
+                            class="footer-app": Sección de la app móvil
+                        -->
+                        <p class="footer-app-texto">Descarga nuestra app</p>
+                        <div class="footer-app-qr">
+                            <!-- 
+                                class="footer-app-qr": Código QR (simulado)
+                            -->
+                            <div class="qr-placeholder">QR</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 
+                COPYRIGHT
+                Información de derechos de autor
+            -->
+            <div class="footer-copyright">
+                <!-- 
+                    class="footer-copyright": Sección de copyright
+                -->
+                <p>&copy; 2025 Almacenes Éxito S.A. Todos los derechos reservados.</p>
+                <!-- 
+                    &copy;: Símbolo de copyright (entidad HTML)
+                -->
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+

@@ -1,0 +1,431 @@
+/* 
+    ARCHIVO: flexestilos.css
+    DESCRIPCIÓN: Estilos para la lección de Flexbox (02-flex.html)
+    
+    CONCEPTOS QUE APRENDERÁS:
+    - CSS Flexbox Layout
+    - flex-direction (dirección del eje)
+    - justify-content (alineación principal)
+    - align-items (alineación cruzada)
+    - flex-wrap (envolver elementos)
+    - flex-grow, flex-shrink, flex-basis
+    - Combinación de propiedades
+*/
+
+/* 
+    RESET BÁSICO
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 
+    ESTILOS GENERALES
+*/
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+/* 
+    HEADER
+*/
+header {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 30px;
+    border-radius: 8px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+header nav {
+    margin-top: 20px;
+    display: flex;
+    /* 
+        display: flex - Activa Flexbox en el nav
+        Los enlaces se distribuirán horizontalmente
+    */
+    justify-content: center;
+    /* 
+        justify-content: center - Centra los elementos en el eje principal
+    */
+    gap: 15px;
+    /* 
+        gap: Espacio entre elementos (propiedad moderna)
+    */
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+header nav a:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 
+    MAIN
+*/
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 
+    SECTION
+*/
+section {
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+section h2 {
+    color: #f5576c;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+
+/* 
+    EJEMPLO 1: FLEXBOX BÁSICO
+    Elementos en fila horizontal
+*/
+.flex-basico {
+    display: flex;
+    /* 
+        display: flex - Activa el modo Flexbox
+        Por defecto, los elementos se colocan en fila (row)
+    */
+    gap: 15px;
+    /* 
+        gap: Espacio entre elementos
+    */
+}
+
+/* 
+    EJEMPLO 2: FLEXBOX EN COLUMNA
+    Elementos apilados verticalmente
+*/
+.flex-columna {
+    display: flex;
+    flex-direction: column;
+    /* 
+        flex-direction: column - Cambia el eje principal a vertical
+        Los elementos se apilan uno encima del otro
+        Valores: row (por defecto), column, row-reverse, column-reverse
+    */
+    gap: 15px;
+}
+
+/* 
+    EJEMPLO 3: JUSTIFY CONTENT
+    Alineación en el eje principal (horizontal en este caso)
+*/
+.flex-justify {
+    display: flex;
+    justify-content: center;
+    /* 
+        justify-content: Alinea elementos en el eje principal
+        Valores:
+        - flex-start: Al inicio (izquierda)
+        - center: Centrado
+        - flex-end: Al final (derecha)
+        - space-between: Espacio entre elementos
+        - space-around: Espacio alrededor de elementos
+        - space-evenly: Espacio uniforme
+    */
+    min-height: 100px;
+    /* 
+        min-height: Altura mínima para ver mejor el efecto
+    */
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+/* 
+    EJEMPLO 4: ALIGN ITEMS
+    Alineación en el eje cruzado (vertical en este caso)
+*/
+.flex-align {
+    display: flex;
+    align-items: center;
+    /* 
+        align-items: Alinea elementos en el eje cruzado
+        Valores:
+        - flex-start: Al inicio
+        - center: Centrado
+        - flex-end: Al final
+        - stretch: Estira para llenar (por defecto)
+        - baseline: Alinea por línea base del texto
+    */
+    min-height: 200px;
+    gap: 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.item-pequeño {
+    height: 60px;
+    /* 
+        height: Altura fija
+    */
+}
+
+.item-mediano {
+    height: 100px;
+}
+
+.item-grande {
+    height: 140px;
+}
+
+/* 
+    EJEMPLO 5: SPACE BETWEEN Y AROUND
+    Distribución del espacio
+*/
+.flex-space-between {
+    display: flex;
+    justify-content: space-between;
+    /* 
+        space-between: Distribuye espacio entre elementos
+        Primer elemento al inicio, último al final, resto con espacio igual
+    */
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+.flex-space-around {
+    display: flex;
+    justify-content: space-around;
+    /* 
+        space-around: Distribuye espacio alrededor de elementos
+        Cada elemento tiene espacio igual a ambos lados
+    */
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+/* 
+    EJEMPLO 6: FLEX WRAP
+    Elementos que se envuelven cuando no caben
+*/
+.flex-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    /* 
+        flex-wrap: Permite que los elementos se envuelvan
+        Valores:
+        - nowrap: No se envuelven (por defecto)
+        - wrap: Se envuelven hacia abajo
+        - wrap-reverse: Se envuelven hacia arriba
+    */
+    gap: 15px;
+}
+
+.flex-wrap .item {
+    flex: 1 1 200px;
+    /* 
+        flex: Shorthand para flex-grow, flex-shrink, flex-basis
+        flex: 1 1 200px significa:
+        - flex-grow: 1 (puede crecer)
+        - flex-shrink: 1 (puede reducirse)
+        - flex-basis: 200px (tamaño base)
+        Los elementos ocuparán mínimo 200px, y se distribuirán el espacio restante
+    */
+}
+
+/* 
+    EJEMPLO 7: FLEX GROW
+    Elementos que crecen para ocupar espacio disponible
+*/
+.flex-grow {
+    display: flex;
+    gap: 15px;
+}
+
+.item-normal {
+    flex: 1;
+    /* 
+        flex: 1 - Equivale a flex: 1 1 0%
+        Todos los elementos con flex: 1 crecerán igual
+    */
+}
+
+.item-crece {
+    flex: 2;
+    /* 
+        flex: 2 - Crecerá el doble que los elementos con flex: 1
+        Ocupará el doble de espacio disponible
+    */
+}
+
+/* 
+    EJEMPLO 8: LAYOUT COMPLETO
+    Estructura de página usando Flexbox
+*/
+.flex-layout {
+    display: flex;
+    flex-direction: column;
+    /* 
+        Layout en columna: header arriba, body en medio, footer abajo
+    */
+    min-height: 400px;
+    border-radius: 8px;
+    overflow: hidden;
+    /* 
+        overflow: hidden - Oculta contenido que se desborde
+    */
+}
+
+.flex-header {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.flex-body {
+    display: flex;
+    /* 
+        El body usa flexbox para colocar sidebar y contenido lado a lado
+    */
+    flex: 1;
+    /* 
+        flex: 1 - El body crece para ocupar el espacio disponible
+    */
+}
+
+.flex-sidebar {
+    background-color: #e9ecef;
+    padding: 20px;
+    width: 200px;
+    /* 
+        width: Ancho fijo para el sidebar
+    */
+}
+
+.flex-content {
+    background-color: white;
+    padding: 20px;
+    flex: 1;
+    /* 
+        flex: 1 - El contenido crece para ocupar el espacio restante
+    */
+}
+
+.flex-footer {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* 
+    ESTILOS COMUNES PARA ITEMS
+*/
+.item {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 
+    SECCIÓN DE RESUMEN
+*/
+.resumen {
+    background-color: #f8f9fa;
+}
+
+.resumen ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.resumen li {
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: white;
+    border-left: 4px solid #f5576c;
+    border-radius: 4px;
+}
+
+.resumen strong {
+    color: #f5576c;
+}
+
+/* 
+    FOOTER
+*/
+footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 8px;
+}
+
+/* 
+    MEDIA QUERIES - RESPONSIVE
+*/
+@media (max-width: 768px) {
+    .flex-body {
+        flex-direction: column;
+        /* 
+            En móviles, sidebar y contenido se apilan verticalmente
+        */
+    }
+    
+    .flex-sidebar {
+        width: 100%;
+        /* 
+            Sidebar ocupa todo el ancho en móviles
+        */
+    }
+    
+    .flex-wrap .item {
+        flex: 1 1 100%;
+        /* 
+            En móviles, cada item ocupa todo el ancho
+        */
+    }
+    
+    body {
+        padding: 10px;
+    }
+}
+

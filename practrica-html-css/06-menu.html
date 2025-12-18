@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 6: Menús y Botones</title>
+    <link rel="stylesheet" href="estilos/menuestilos.css">
+</head>
+<body>
+    <!-- 
+        LECCIÓN 6: MENÚS Y BOTONES
+        
+        Los menús y botones son elementos esenciales de navegación e interacción
+        en una página web. Con CSS podemos crear menús atractivos y botones
+        interactivos sin necesidad de JavaScript.
+        
+        CONCEPTOS PRINCIPALES:
+        - <nav>: Elemento semántico para navegación
+        - <button>: Botón interactivo
+        - <a>: Enlaces estilizados como botones
+        - Estados: :hover, :active, :focus
+        - Menús horizontales y verticales
+        - Menús desplegables (con CSS puro)
+    -->
+    
+    <header>
+        <h1>Lección 6: Menús y Botones</h1>
+        <p>Aprende a crear menús de navegación y botones interactivos</p>
+        <nav>
+            <a href="index.html">← Volver al índice</a>
+            <a href="05-listas.html">← Lección anterior</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="explicacion">
+            <h2>¿Qué son los Menús y Botones?</h2>
+            <p>
+                Los menús permiten navegar entre diferentes secciones de una página,
+                mientras que los botones permiten realizar acciones. Con CSS podemos
+                crear diseños atractivos e interactivos sin JavaScript.
+            </p>
+        </section>
+
+        <!-- 
+            Ejemplo 1: Botones Básicos
+            Diferentes estilos de botones
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 1: Botones Básicos</h2>
+            <div class="botones-basicos">
+                <button class="btn-primario">Botón Primario</button>
+                <!-- 
+                    <button>: Elemento de botón
+                    type="button" por defecto (no envía formularios)
+                -->
+                <button class="btn-secundario">Botón Secundario</button>
+                <button class="btn-exito">Botón de Éxito</button>
+                <button class="btn-peligro">Botón de Peligro</button>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 2: Botones con Tamaños
+            Botones de diferentes tamaños
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 2: Botones con Tamaños</h2>
+            <div class="botones-tamaños">
+                <button class="btn btn-pequeño">Pequeño</button>
+                <button class="btn btn-mediano">Mediano</button>
+                <button class="btn btn-grande">Grande</button>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 3: Botones con Iconos
+            Botones que incluyen símbolos o iconos
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 3: Botones con Iconos</h2>
+            <div class="botones-iconos">
+                <button class="btn-icono">
+                    <span class="icono">✓</span>
+                    Aceptar
+                </button>
+                <button class="btn-icono">
+                    <span class="icono">✗</span>
+                    Cancelar
+                </button>
+                <button class="btn-icono">
+                    <span class="icono">→</span>
+                    Siguiente
+                </button>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 4: Menú Horizontal
+            Menú de navegación horizontal
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 4: Menú Horizontal</h2>
+            <nav class="menu-horizontal">
+                <!-- 
+                    <nav>: Elemento semántico para navegación
+                -->
+                <a href="#inicio" class="activo">Inicio</a>
+                <!-- 
+                    class="activo": Indica la página actual
+                -->
+                <a href="#servicios">Servicios</a>
+                <a href="#productos">Productos</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </section>
+
+        <!-- 
+            Ejemplo 5: Menú Vertical
+            Menú de navegación vertical
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 5: Menú Vertical</h2>
+            <nav class="menu-vertical">
+                <a href="#inicio" class="activo">Inicio</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#productos">Productos</a>
+                <a href="#contacto">Contacto</a>
+                <a href="#acerca">Acerca de</a>
+            </nav>
+        </section>
+
+        <!-- 
+            Ejemplo 6: Menú con Pestañas
+            Menú estilo pestañas
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 6: Menú con Pestañas</h2>
+            <nav class="menu-pestanas">
+                <a href="#tab1" class="activo">Pestaña 1</a>
+                <a href="#tab2">Pestaña 2</a>
+                <a href="#tab3">Pestaña 3</a>
+                <a href="#tab4">Pestaña 4</a>
+            </nav>
+        </section>
+
+        <!-- 
+            Ejemplo 7: Botones con Efectos
+            Botones con animaciones y efectos
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 7: Botones con Efectos</h2>
+            <div class="botones-efectos">
+                <button class="btn-efecto-1">Efecto Hover</button>
+                <button class="btn-efecto-2">Efecto Pulse</button>
+                <button class="btn-efecto-3">Efecto Slide</button>
+                <button class="btn-efecto-4">Efecto Glow</button>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 8: Menú Responsive
+            Menú que se adapta a diferentes tamaños
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 8: Menú Responsive</h2>
+            <nav class="menu-responsive">
+                <a href="#inicio" class="activo">Inicio</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#productos">Productos</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </section>
+
+        <!-- 
+            Ejemplo 9: Grupo de Botones
+            Botones agrupados
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 9: Grupo de Botones</h2>
+            <div class="grupo-botones">
+                <button>Izquierda</button>
+                <button class="activo">Centro</button>
+                <button>Derecha</button>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 10: Menú Completo
+            Combinando diferentes estilos
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 10: Menú Completo</h2>
+            <nav class="menu-completo">
+                <div class="menu-logo">Logo</div>
+                <div class="menu-enlaces">
+                    <a href="#inicio" class="activo">Inicio</a>
+                    <a href="#servicios">Servicios</a>
+                    <a href="#productos">Productos</a>
+                    <a href="#contacto">Contacto</a>
+                </div>
+                <div class="menu-acciones">
+                    <button class="btn-login">Iniciar Sesión</button>
+                    <button class="btn-registro">Registrarse</button>
+                </div>
+            </nav>
+        </section>
+
+        <section class="resumen">
+            <h2>Resumen de Elementos</h2>
+            <ul>
+                <li><strong>&lt;nav&gt;</strong> - Elemento semántico para navegación</li>
+                <li><strong>&lt;button&gt;</strong> - Botón interactivo</li>
+                <li><strong>&lt;a&gt;</strong> - Enlace (puede estilizarse como botón)</li>
+                <li><strong>Estados CSS:</strong> :hover, :active, :focus, :visited</li>
+                <li><strong>Propiedades útiles:</strong> display, padding, border-radius, transition</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Lección 6 de 9 - Menús y Botones</p>
+    </footer>
+</body>
+</html>
+

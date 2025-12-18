@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 8: Iframes</title>
+    <link rel="stylesheet" href="estilos/iframeestilos.css">
+</head>
+<body>
+    <!-- 
+        LECCIÓN 8: IFRAMES
+        
+        Los iframes (inline frames) permiten incrustar contenido de otra página
+        dentro de la página actual. Útiles para videos, mapas, documentos, etc.
+        
+        CONCEPTOS PRINCIPALES:
+        - <iframe>: Elemento para incrustar contenido
+        - Atributos: src, width, height, frameborder, allowfullscreen
+        - Sandbox y seguridad
+        - Responsive iframes
+        - Videos de YouTube, Vimeo, etc.
+        - Mapas de Google Maps
+    -->
+    
+    <header>
+        <h1>Lección 8: Iframes</h1>
+        <p>Aprende a incrustar contenido externo con iframes</p>
+        <nav>
+            <a href="index.html">← Volver al índice</a>
+            <a href="07-enlaces.html">← Lección anterior</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="explicacion">
+            <h2>¿Qué son los Iframes?</h2>
+            <p>
+                Los iframes (inline frames) permiten incrustar contenido de otra página
+                HTML dentro de la página actual. Son útiles para videos, mapas, documentos
+                y otros contenidos externos. Con CSS podemos controlar su apariencia y
+                hacerlos responsive.
+            </p>
+        </section>
+
+        <!-- 
+            Ejemplo 1: Iframe Básico
+            Iframe simple con contenido externo
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 1: Iframe Básico</h2>
+            <iframe 
+                src="https://www.wikipedia.org" 
+                width="100%" 
+                height="400"
+                frameborder="0"
+                title="Wikipedia">
+                <!-- 
+                    <iframe>: Elemento para incrustar contenido
+                    src: URL de la página a incrustar
+                    width: Ancho del iframe (100% = ancho completo)
+                    height: Alto del iframe en píxeles
+                    frameborder: Grosor del borde (0 = sin borde)
+                    title: Título para accesibilidad (importante)
+                -->
+                Tu navegador no soporta iframes.
+                <!-- 
+                    Texto alternativo si el navegador no soporta iframes
+                -->
+            </iframe>
+        </section>
+
+        <!-- 
+            Ejemplo 2: Video de YouTube
+            Incrustar video de YouTube
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 2: Video de YouTube</h2>
+            <div class="iframe-container">
+                <!-- 
+                    Contenedor para hacer el iframe responsive
+                -->
+                <iframe 
+                    src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen
+                    title="Video de YouTube">
+                    <!-- 
+                        src: URL del video de YouTube (formato embed)
+                        allow: Permisos del iframe (importante para seguridad)
+                        allowfullscreen: Permite pantalla completa
+                    -->
+                </iframe>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 3: Mapa de Google Maps
+            Incrustar mapa de Google Maps
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 3: Mapa de Google Maps</h2>
+            <div class="iframe-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.614321417997!2d-99.13317848508584!3d19.432608186886894!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff35f5bd1563%3A0x6e3de82b0b0b3b0b!2sPalacio%20de%20Bellas%20Artes!5e0!3m2!1ses!2smx!4v1234567890123!5m2!1ses!2smx"
+                    frameborder="0"
+                    style="border:0"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Mapa de Google Maps">
+                    <!-- 
+                        src: URL del mapa de Google Maps (formato embed)
+                        loading="lazy": Carga diferida (mejora rendimiento)
+                        referrerpolicy: Política de referrer para seguridad
+                    -->
+                </iframe>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 4: Iframe Responsive
+            Iframe que se adapta al tamaño de pantalla
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 4: Iframe Responsive</h2>
+            <div class="iframe-responsive">
+                <!-- 
+                    Contenedor con técnica responsive para iframes
+                -->
+                <iframe 
+                    src="https://www.example.com" 
+                    frameborder="0"
+                    title="Iframe responsive">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 5: Iframe con Sandbox
+            Iframe con restricciones de seguridad
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 5: Iframe con Sandbox (Seguridad)</h2>
+            <iframe 
+                src="https://www.example.com" 
+                width="100%" 
+                height="300"
+                frameborder="0"
+                sandbox="allow-scripts allow-same-origin"
+                title="Iframe con sandbox">
+                <!-- 
+                    sandbox: Atributo de seguridad que restringe las capacidades del iframe
+                    Valores comunes:
+                    - allow-scripts: Permite JavaScript
+                    - allow-same-origin: Permite acceso al mismo origen
+                    - allow-forms: Permite formularios
+                    - allow-popups: Permite ventanas emergentes
+                    Sin sandbox, el iframe tiene todas las capacidades
+                -->
+            </iframe>
+            <p class="nota-seguridad">
+                <strong>Nota:</strong> El atributo sandbox restringe las capacidades del iframe
+                para mayor seguridad. Solo se permite scripts y mismo origen.
+            </p>
+        </section>
+
+        <!-- 
+            Ejemplo 6: Múltiples Iframes
+            Varios iframes en el mismo layout
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 6: Múltiples Iframes en Grid</h2>
+            <div class="iframe-grid">
+                <div class="iframe-item">
+                    <h3>Iframe 1</h3>
+                    <iframe 
+                        src="https://www.example.com" 
+                        frameborder="0"
+                        title="Iframe 1">
+                    </iframe>
+                </div>
+                <div class="iframe-item">
+                    <h3>Iframe 2</h3>
+                    <iframe 
+                        src="https://www.example.com" 
+                        frameborder="0"
+                        title="Iframe 2">
+                    </iframe>
+                </div>
+                <div class="iframe-item">
+                    <h3>Iframe 3</h3>
+                    <iframe 
+                        src="https://www.example.com" 
+                        frameborder="0"
+                        title="Iframe 3">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 7: Iframe con Aspect Ratio
+            Mantener proporción del iframe
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 7: Iframe con Aspect Ratio Fijo</h2>
+            <div class="iframe-aspect-16-9">
+                <!-- 
+                    Contenedor que mantiene proporción 16:9
+                -->
+                <iframe 
+                    src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                    frameborder="0" 
+                    allowfullscreen
+                    title="Video con aspect ratio">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 8: Iframe con Loading Lazy
+            Carga diferida para mejor rendimiento
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 8: Iframe con Carga Diferida (Lazy Loading)</h2>
+            <div class="iframe-container">
+                <iframe 
+                    src="https://www.example.com" 
+                    frameborder="0"
+                    loading="lazy"
+                    title="Iframe con lazy loading">
+                    <!-- 
+                        loading="lazy": Carga el iframe solo cuando está cerca del viewport
+                        Mejora el rendimiento de la página
+                    -->
+                </iframe>
+            </div>
+            <p class="nota">
+                Este iframe se carga solo cuando el usuario hace scroll cerca de él.
+            </p>
+        </section>
+
+        <!-- 
+            Ejemplo 9: Iframe Personalizado con Estilos
+            Iframe con bordes y sombras personalizados
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 9: Iframe con Estilos Personalizados</h2>
+            <div class="iframe-estilizado">
+                <iframe 
+                    src="https://www.example.com" 
+                    frameborder="0"
+                    title="Iframe estilizado">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 10: Iframe Completo
+            Combinando diferentes técnicas
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 10: Iframe Completo con Todas las Mejores Prácticas</h2>
+            <div class="iframe-completo">
+                <iframe 
+                    src="https://www.example.com" 
+                    frameborder="0"
+                    allow="fullscreen"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Iframe completo con mejores prácticas">
+                    <!-- 
+                        Combinación de atributos para mejor seguridad y rendimiento:
+                        - frameborder="0": Sin borde
+                        - allow: Control de permisos
+                        - loading="lazy": Carga diferida
+                        - referrerpolicy: Control de referrer
+                        - title: Accesibilidad
+                    -->
+                </iframe>
+            </div>
+        </section>
+
+        <section class="resumen">
+            <h2>Resumen de Iframes</h2>
+            <ul>
+                <li><strong>&lt;iframe src="URL"&gt;</strong> - Iframe básico</li>
+                <li><strong>width y height</strong> - Tamaño del iframe</li>
+                <li><strong>frameborder="0"</strong> - Sin borde</li>
+                <li><strong>allowfullscreen</strong> - Permite pantalla completa</li>
+                <li><strong>sandbox</strong> - Restricciones de seguridad</li>
+                <li><strong>loading="lazy"</strong> - Carga diferida</li>
+                <li><strong>title</strong> - Importante para accesibilidad</li>
+                <li><strong>Contenedor responsive</strong> - Técnica para hacer iframes adaptables</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Lección 8 de 9 - Iframes</p>
+    </footer>
+</body>
+</html>
+

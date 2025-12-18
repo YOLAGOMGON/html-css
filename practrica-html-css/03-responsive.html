@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 
+        viewport: Meta tag esencial para diseño responsive
+        width=device-width: Ancho igual al ancho del dispositivo
+        initial-scale=1.0: Sin zoom inicial
+    -->
+    <title>Lección 3: Diseño Responsive</title>
+    <link rel="stylesheet" href="estilos/responsivestilos.css">
+</head>
+<body>
+    <!-- 
+        LECCIÓN 3: DISEÑO RESPONSIVE
+        
+        El diseño responsive permite que una página web se adapte a diferentes
+        tamaños de pantalla (móviles, tablets, escritorio).
+        
+        CONCEPTOS PRINCIPALES:
+        - Media queries (@media)
+        - Unidades relativas (%, em, rem, vw, vh)
+        - max-width y min-width
+        - Flexbox y Grid responsive
+        - Imágenes responsive
+    -->
+    
+    <header>
+        <h1>Lección 3: Diseño Responsive</h1>
+        <p>Aprende a crear páginas que se adaptan a cualquier pantalla</p>
+        <nav>
+            <a href="index.html">← Volver al índice</a>
+            <a href="02-flex.html">← Lección anterior</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="explicacion">
+            <h2>¿Qué es el Diseño Responsive?</h2>
+            <p>
+                El diseño responsive (adaptativo) permite que una página web se vea
+                bien en cualquier dispositivo: móviles, tablets y escritorio. Se logra
+                usando media queries, unidades relativas y layouts flexibles.
+            </p>
+        </section>
+
+        <!-- 
+            Ejemplo 1: Media Queries Básicas
+            Cambios de estilo según el ancho de pantalla
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 1: Media Queries Básicas</h2>
+            <p class="mensaje-responsive">
+                Este texto cambia de color según el tamaño de la pantalla.
+                Redimensiona la ventana para ver el efecto.
+            </p>
+            <div class="cajas-responsive">
+                <div class="caja">Caja 1</div>
+                <div class="caja">Caja 2</div>
+                <div class="caja">Caja 3</div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 2: Unidades Relativas
+            %, em, rem, vw, vh
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 2: Unidades Relativas</h2>
+            <div class="unidades-demo">
+                <div class="unidad-porcentaje">50% del contenedor</div>
+                <div class="unidad-em">2em (relativo al tamaño de fuente)</div>
+                <div class="unidad-rem">2rem (relativo al tamaño de fuente raíz)</div>
+                <div class="unidad-vw">50vw (50% del ancho de la ventana)</div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 3: Grid Responsive
+            Grid que se adapta al tamaño de pantalla
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 3: Grid Responsive</h2>
+            <div class="grid-responsive">
+                <div class="item">Item 1</div>
+                <div class="item">Item 2</div>
+                <div class="item">Item 3</div>
+                <div class="item">Item 4</div>
+                <div class="item">Item 5</div>
+                <div class="item">Item 6</div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 4: Flexbox Responsive
+            Flexbox que cambia de dirección según el tamaño
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 4: Flexbox Responsive</h2>
+            <div class="flex-responsive">
+                <div class="item">Item 1</div>
+                <div class="item">Item 2</div>
+                <div class="item">Item 3</div>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 5: Imágenes Responsive
+            Imágenes que se adaptan al contenedor
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 5: Imágenes Responsive</h2>
+            <div class="imagen-container">
+                <img src="https://via.placeholder.com/800x400" alt="Imagen responsive">
+                <!-- 
+                    <img>: Etiqueta para imágenes
+                    src: URL de la imagen
+                    alt: Texto alternativo (importante para accesibilidad)
+                -->
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 6: Contenedor con Max-Width
+            Limita el ancho máximo para mejor legibilidad
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 6: Contenedor con Max-Width</h2>
+            <div class="contenedor-max-width">
+                <p>
+                    Este contenedor tiene un ancho máximo de 800px y se centra
+                    automáticamente. En pantallas pequeñas, ocupa todo el ancho disponible.
+                </p>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 7: Menú Responsive
+            Menú que cambia según el tamaño de pantalla
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 7: Menú Responsive</h2>
+            <nav class="menu-responsive">
+                <a href="#">Inicio</a>
+                <a href="#">Servicios</a>
+                <a href="#">Productos</a>
+                <a href="#">Contacto</a>
+            </nav>
+        </section>
+
+        <!-- 
+            Ejemplo 8: Tarjetas Responsive
+            Tarjetas que se adaptan al espacio disponible
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 8: Tarjetas Responsive</h2>
+            <div class="tarjetas-responsive">
+                <div class="tarjeta">
+                    <h3>Tarjeta 1</h3>
+                    <p>Contenido de la tarjeta 1</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Tarjeta 2</h3>
+                    <p>Contenido de la tarjeta 2</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Tarjeta 3</h3>
+                    <p>Contenido de la tarjeta 3</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="resumen">
+            <h2>Resumen de Técnicas Responsive</h2>
+            <ul>
+                <li><strong>Media Queries (@media)</strong> - Aplicar estilos según el tamaño de pantalla</li>
+                <li><strong>Unidades relativas</strong> - %, em, rem, vw, vh en lugar de px fijos</li>
+                <li><strong>max-width</strong> - Limitar el ancho máximo de elementos</li>
+                <li><strong>min-width</strong> - Establecer ancho mínimo</li>
+                <li><strong>Flexbox y Grid</strong> - Layouts que se adaptan automáticamente</li>
+                <li><strong>Imágenes responsive</strong> - width: 100% y max-width</li>
+                <li><strong>Viewport meta tag</strong> - Esencial para móviles</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Lección 3 de 9 - Diseño Responsive</p>
+    </footer>
+</body>
+</html>
+

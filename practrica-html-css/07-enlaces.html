@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 7: Enlaces y Navegación</title>
+    <link rel="stylesheet" href="estilos/enlacesestilos.css">
+</head>
+<body>
+    <!-- 
+        LECCIÓN 7: ENLACES Y NAVEGACIÓN
+        
+        Los enlaces (<a>) son fundamentales para la navegación en la web.
+        Permiten conectar diferentes páginas y secciones. Con CSS podemos
+        crear enlaces atractivos y funcionales.
+        
+        CONCEPTOS PRINCIPALES:
+        - <a>: Elemento de enlace (anchor)
+        - Atributos: href, target, rel, download
+        - Enlaces internos y externos
+        - Enlaces a correo y teléfono
+        - Enlaces a anclas (secciones)
+        - Estados: :link, :visited, :hover, :active, :focus
+    -->
+    
+    <header>
+        <h1>Lección 7: Enlaces y Navegación</h1>
+        <p>Aprende a crear y estilizar enlaces efectivos</p>
+        <nav>
+            <a href="index.html">← Volver al índice</a>
+            <a href="06-menu.html">← Lección anterior</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="explicacion">
+            <h2>¿Qué son los Enlaces?</h2>
+            <p>
+                Los enlaces HTML (<a>) permiten navegar entre páginas, secciones
+                y recursos. Son el elemento fundamental de la navegación web.
+                Con CSS podemos mejorar su apariencia y usabilidad.
+            </p>
+        </section>
+
+        <!-- 
+            Ejemplo 1: Enlaces Básicos
+            Enlaces simples con diferentes destinos
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 1: Enlaces Básicos</h2>
+            <div class="enlaces-basicos">
+                <p>
+                    <a href="https://www.google.com">Enlace externo a Google</a>
+                    <!-- 
+                        <a href="URL">: Enlace a una URL externa
+                        href: Atributo que indica la dirección de destino
+                    -->
+                </p>
+                <p>
+                    <a href="index.html">Enlace interno a la página principal</a>
+                    <!-- 
+                        href="index.html": Enlace a un archivo en el mismo sitio
+                    -->
+                </p>
+                <p>
+                    <a href="#seccion1">Enlace a una sección de esta página</a>
+                    <!-- 
+                        href="#seccion1": Enlace a un ancla (sección) en la misma página
+                        El # indica que es un ancla interno
+                    -->
+                </p>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 2: Enlaces con Target
+            Controlar cómo se abre el enlace
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 2: Enlaces con Target</h2>
+            <div class="enlaces-target">
+                <p>
+                    <a href="https://www.google.com" target="_self">Abre en la misma ventana (por defecto)</a>
+                    <!-- 
+                        target="_self": Abre en la misma ventana (comportamiento por defecto)
+                    -->
+                </p>
+                <p>
+                    <a href="https://www.google.com" target="_blank">Abre en nueva ventana</a>
+                    <!-- 
+                        target="_blank": Abre el enlace en una nueva pestaña/ventana
+                    -->
+                </p>
+                <p>
+                    <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">
+                        Nueva ventana (seguro)
+                    </a>
+                    <!-- 
+                        rel="noopener noreferrer": Mejora la seguridad al abrir en nueva ventana
+                        Previene que la nueva página acceda a window.opener
+                    -->
+                </p>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 3: Enlaces a Correo y Teléfono
+            Enlaces especiales que abren aplicaciones
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 3: Enlaces a Correo y Teléfono</h2>
+            <div class="enlaces-especiales">
+                <p>
+                    <a href="mailto:ejemplo@email.com">Enviar correo electrónico</a>
+                    <!-- 
+                        href="mailto:": Abre el cliente de correo predeterminado
+                        Útil para formularios de contacto
+                    -->
+                </p>
+                <p>
+                    <a href="mailto:ejemplo@email.com?subject=Consulta&body=Hola">
+                        Correo con asunto y cuerpo
+                    </a>
+                    <!-- 
+                        ?subject= y &body=: Parámetros para prellenar el correo
+                    -->
+                </p>
+                <p>
+                    <a href="tel:+525555123456">Llamar por teléfono</a>
+                    <!-- 
+                        href="tel:": Abre el marcador del teléfono (en móviles)
+                        Útil para facilitar llamadas desde dispositivos móviles
+                    -->
+                </p>
+                <p>
+                    <a href="sms:+525555123456">Enviar SMS</a>
+                    <!-- 
+                        href="sms:": Abre la aplicación de mensajes
+                    -->
+                </p>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 4: Enlaces a Anclas
+            Navegación dentro de la misma página
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 4: Enlaces a Anclas (Secciones)</h2>
+            <nav class="menu-anclas">
+                <a href="#seccion1">Sección 1</a>
+                <a href="#seccion2">Sección 2</a>
+                <a href="#seccion3">Sección 3</a>
+            </nav>
+            
+            <div id="seccion1" class="seccion-ancla">
+                <!-- 
+                    id="seccion1": Identificador único para el ancla
+                    Permite que los enlaces con href="#seccion1" naveguen aquí
+                -->
+                <h3>Sección 1</h3>
+                <p>Esta es la sección 1. Puedes navegar aquí desde el menú de arriba.</p>
+            </div>
+            
+            <div id="seccion2" class="seccion-ancla">
+                <h3>Sección 2</h3>
+                <p>Esta es la sección 2. Los enlaces de ancla permiten navegación suave.</p>
+            </div>
+            
+            <div id="seccion3" class="seccion-ancla">
+                <h3>Sección 3</h3>
+                <p>Esta es la sección 3. Útil para crear índices y navegación interna.</p>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 5: Estados de Enlaces
+            Diferentes estilos según el estado
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 5: Estados de Enlaces</h2>
+            <div class="enlaces-estados">
+                <p>
+                    <a href="#no-visitado" class="link-normal">Enlace no visitado (azul)</a>
+                </p>
+                <p>
+                    <a href="index.html" class="link-visitado">Enlace visitado (morado)</a>
+                </p>
+                <p>
+                    <a href="#hover" class="link-hover">Pasa el mouse sobre mí</a>
+                </p>
+                <p>
+                    <a href="#activo" class="link-activo">Mantén presionado (activo - naranja)</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 6: Enlaces con Iconos
+            Enlaces que incluyen iconos o símbolos
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 6: Enlaces con Iconos</h2>
+            <div class="enlaces-iconos">
+                <a href="#descargar" class="enlace-icono descargar">
+                    <span class="icono">⬇</span>
+                    Descargar archivo
+                </a>
+                <a href="#externo" class="enlace-icono externo">
+                    <span class="icono">↗</span>
+                    Enlace externo
+                </a>
+                <a href="#pdf" class="enlace-icono pdf">
+                    <span class="icono">📄</span>
+                    Ver PDF
+                </a>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 7: Enlaces como Botones
+            Enlaces estilizados como botones
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 7: Enlaces como Botones</h2>
+            <div class="enlaces-botones">
+                <a href="#" class="btn-enlace primario">Botón Primario</a>
+                <a href="#" class="btn-enlace secundario">Botón Secundario</a>
+                <a href="#" class="btn-enlace exito">Éxito</a>
+                <a href="#" class="btn-enlace peligro">Peligro</a>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 8: Breadcrumbs
+            Navegación de migas de pan
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 8: Breadcrumbs (Migas de Pan)</h2>
+            <nav class="breadcrumbs">
+                <!-- 
+                    Breadcrumbs: Navegación que muestra la ubicación actual
+                    Útil para orientar al usuario
+                -->
+                <a href="index.html">Inicio</a>
+                <span class="separador">/</span>
+                <a href="06-menu.html">Menús</a>
+                <span class="separador">/</span>
+                <span class="actual">Enlaces</span>
+            </nav>
+        </section>
+
+        <!-- 
+            Ejemplo 9: Enlaces de Descarga
+            Enlaces para descargar archivos
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 9: Enlaces de Descarga</h2>
+            <div class="enlaces-descarga">
+                <a href="documento.pdf" download class="descarga">
+                    <span class="icono">📥</span>
+                    Descargar PDF
+                </a>
+                <a href="imagen.jpg" download="mi-imagen.jpg" class="descarga">
+                    <!-- 
+                        download="nombre": Especifica el nombre del archivo al descargar
+                    -->
+                    <span class="icono">🖼️</span>
+                    Descargar Imagen
+                </a>
+            </div>
+        </section>
+
+        <!-- 
+            Ejemplo 10: Menú de Navegación Completo
+            Combinando diferentes tipos de enlaces
+        -->
+        <section class="ejemplo">
+            <h2>Ejemplo 10: Menú de Navegación Completo</h2>
+            <nav class="menu-completo">
+                <div class="menu-logo">
+                    <a href="index.html">Mi Sitio</a>
+                </div>
+                <div class="menu-enlaces">
+                    <a href="index.html" class="activo">Inicio</a>
+                    <a href="#servicios">Servicios</a>
+                    <a href="#productos">Productos</a>
+                    <a href="#contacto">Contacto</a>
+                </div>
+                <div class="menu-social">
+                    <a href="https://facebook.com" target="_blank" rel="noopener" class="social facebook">f</a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener" class="social twitter">t</a>
+                    <a href="mailto:contacto@email.com" class="social email">✉</a>
+                </div>
+            </nav>
+        </section>
+
+        <section class="resumen">
+            <h2>Resumen de Enlaces</h2>
+            <ul>
+                <li><strong>&lt;a href="URL"&gt;</strong> - Enlace básico</li>
+                <li><strong>target="_blank"</strong> - Abre en nueva ventana</li>
+                <li><strong>rel="noopener noreferrer"</strong> - Seguridad en enlaces externos</li>
+                <li><strong>href="mailto:"</strong> - Enlace a correo</li>
+                <li><strong>href="tel:"</strong> - Enlace a teléfono</li>
+                <li><strong>href="#id"</strong> - Enlace a ancla interna</li>
+                <li><strong>download</strong> - Atributo para descargar archivos</li>
+                <li><strong>Estados CSS:</strong> :link, :visited, :hover, :active, :focus</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Lección 7 de 9 - Enlaces y Navegación</p>
+    </footer>
+</body>
+</html>
+

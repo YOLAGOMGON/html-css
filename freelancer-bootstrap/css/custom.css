@@ -1,0 +1,769 @@
+/* 
+    ============================================
+    ARCHIVO: custom.css
+    DESCRIPCIÓN: Estilos personalizados para el template Freelancer
+    ============================================
+    
+    Este archivo sobrescribe y extiende los estilos de Bootstrap 5
+    para replicar el diseño del template Freelancer de Start Bootstrap.
+    
+    ESTRUCTURA:
+    1. Variables CSS personalizadas (sobrescriben Bootstrap)
+    2. Estilos base y tipografía
+    3. Navbar personalizada
+    4. Hero/Masthead
+    5. Separadores (dividers)
+    6. Portfolio
+    7. Sección "Sobre Mí"
+    8. Formulario de contacto
+    9. Footer
+    10. Modales
+    11. Utilidades adicionales
+*/
+
+/* 
+    ============================================
+    1. VARIABLES CSS PERSONALIZADAS
+    ============================================
+    Sobrescribimos variables de Bootstrap usando :root
+    Esto permite personalizar colores, tipografía y espaciados
+*/
+
+:root {
+    /* 
+        :root - Selector para variables globales
+        Equivale a <html> pero con mayor especificidad
+    */
+    
+    /* 
+        COLORES PRIMARIOS
+        Sobrescribimos los colores de Bootstrap
+    */
+    --bs-primary: #1abc9c;
+    /* 
+        --bs-primary: Color primario del template Freelancer (verde turquesa)
+        Bootstrap usa --bs-primary para botones, enlaces, etc.
+        Al cambiar esto, todos los elementos con bg-primary, btn-primary, etc. se actualizan
+    */
+    --bs-secondary: #2c3e50;
+    /* 
+        --bs-secondary: Color secundario (azul oscuro)
+        Usado para textos y fondos secundarios
+    */
+    
+    /* 
+        COLORES ADICIONALES
+        Definimos colores personalizados para el template
+    */
+    --color-dark: #1a252f;
+    /* 
+        --color-dark: Color oscuro para footer y secciones
+    */
+    --color-light: #ecf0f1;
+    /* 
+        --color-light: Color claro para fondos
+    */
+    
+    /* 
+        TIPOGRAFÍA
+        Sobrescribimos la fuente base de Bootstrap
+    */
+    --bs-font-sans-serif: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    /* 
+        --bs-font-sans-serif: Fuente sans-serif personalizada
+        Montserrat es la fuente del template original
+        El resto son fallbacks por si Montserrat no carga
+    */
+    
+    /* 
+        TAMAÑOS DE FUENTE
+        Personalizamos tamaños para el template
+    */
+    --bs-body-font-size: 1rem;
+    /* 
+        --bs-body-font-size: Tamaño base de fuente (16px)
+    */
+    --bs-body-line-height: 1.75;
+    /* 
+        --bs-body-line-height: Interlineado (espacio entre líneas)
+        1.75 = 1.75 veces el tamaño de fuente
+    */
+    
+    /* 
+        ESPACIADO
+        Variables para espaciado consistente
+    */
+    --section-padding: 5rem 0;
+    /* 
+        --section-padding: Padding estándar para secciones
+        5rem = 80px (vertical), 0 = horizontal
+    */
+}
+
+/* 
+    Aplicamos las variables a los elementos base
+*/
+body {
+    font-family: var(--bs-font-sans-serif);
+    /* 
+        font-family: Aplica la fuente personalizada
+    */
+    font-size: var(--bs-body-font-size);
+    line-height: var(--bs-body-line-height);
+    color: var(--bs-secondary);
+    /* 
+        color: Color del texto usando variable
+    */
+}
+
+/* 
+    ============================================
+    2. ESTILOS BASE Y TIPOGRAFÍA
+    ============================================
+*/
+
+/* 
+    HEADINGS (Títulos)
+    Personalizamos los títulos para el template
+*/
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    /* 
+        font-weight: 700 - Negrita (bold)
+    */
+    text-transform: uppercase;
+    /* 
+        text-transform: uppercase - Convierte a mayúsculas
+        Característico del template Freelancer
+    */
+    letter-spacing: 0.0625em;
+    /* 
+        letter-spacing: Espacio entre letras
+        0.0625em = 1px (si la fuente es 16px)
+        Da un aspecto más elegante
+    */
+}
+
+/* 
+    ENLACES
+    Estilos para enlaces
+*/
+a {
+    color: var(--bs-primary);
+    /* 
+        color: Color primario para enlaces
+    */
+    text-decoration: none;
+    /* 
+        text-decoration: none - Sin subrayado por defecto
+    */
+    transition: color 0.15s ease-in-out;
+    /* 
+        transition: Animación suave al cambiar color
+        0.15s = duración, ease-in-out = curva de animación
+    */
+}
+
+a:hover {
+    color: #15967d;
+    /* 
+        :hover - Color más oscuro al pasar el mouse
+    */
+}
+
+/* 
+    ============================================
+    3. NAVBAR PERSONALIZADA
+    ============================================
+*/
+
+.navbar {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    /* 
+        padding: Espacio interno del navbar
+    */
+    font-family: var(--bs-font-sans-serif);
+    font-weight: 700;
+    /* 
+        font-weight: 700 - Texto en negrita
+    */
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    /* 
+        font-size: Tamaño del logo/nombre
+    */
+    letter-spacing: 0.0625em;
+}
+
+.navbar-nav {
+    letter-spacing: 0.0625em;
+}
+
+.navbar-nav .nav-link {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    /* 
+        padding: Espacio horizontal en los enlaces
+    */
+}
+
+.navbar-nav .nav-link.active {
+    color: var(--bs-primary) !important;
+    /* 
+        .active - Enlace activo
+        !important: Sobrescribe estilos de Bootstrap
+    */
+}
+
+/* 
+    ============================================
+    4. HERO / MASTHEAD
+    ============================================
+    Sección principal con título y avatar
+*/
+
+.masthead {
+    padding-top: calc(6rem + 74px);
+    /* 
+        padding-top: Espacio superior grande
+        calc(6rem + 74px): Calcula el espacio (6rem + altura del navbar)
+        Asegura que el contenido no quede oculto bajo el navbar fijo
+    */
+    padding-bottom: 6rem;
+    /* 
+        padding-bottom: Espacio inferior
+    */
+}
+
+.masthead .masthead-avatar {
+    width: 15rem;
+    /* 
+        width: Ancho del avatar (240px)
+    */
+    border-radius: 50%;
+    /* 
+        border-radius: 50% - Crea un círculo perfecto
+    */
+    border: 0.5rem solid var(--bs-primary);
+    /* 
+        border: Borde de 0.5rem (8px) con color primario
+    */
+}
+
+.masthead-heading {
+    font-size: 2.75rem;
+    /* 
+        font-size: Tamaño grande para el título principal
+        2.75rem = 44px
+    */
+    line-height: 2.75rem;
+    font-weight: 700;
+}
+
+.masthead-subheading {
+    font-size: 1.25rem;
+    /* 
+        font-size: Tamaño del subtítulo
+        1.25rem = 20px
+    */
+    font-weight: 400;
+}
+
+/* 
+    ============================================
+    5. SEPARADORES (DIVIDERS)
+    ============================================
+    Líneas decorativas con icono en el centro
+*/
+
+.divider-custom {
+    margin: 1.25rem 0 1.5rem;
+    /* 
+        margin: Espacio vertical alrededor del separador
+    */
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.divider-custom .divider-custom-line {
+    width: 100%;
+    max-width: 7rem;
+    /* 
+        max-width: Ancho máximo de las líneas
+    */
+    height: 0.25rem;
+    /* 
+        height: Grosor de la línea
+    */
+    background-color: var(--bs-secondary);
+    border-radius: 1rem;
+    /* 
+        border-radius: Bordes redondeados
+    */
+    border-color: var(--bs-secondary) !important;
+}
+
+.divider-custom .divider-custom-line:first-child {
+    margin-right: 1rem;
+    /* 
+        margin-right: Espacio a la derecha de la primera línea
+    */
+}
+
+.divider-custom .divider-custom-line:last-child {
+    margin-left: 1rem;
+    /* 
+        margin-left: Espacio a la izquierda de la última línea
+    */
+}
+
+.divider-custom .divider-custom-icon {
+    color: var(--bs-secondary);
+    font-size: 2rem;
+    /* 
+        font-size: Tamaño del icono (estrella)
+    */
+}
+
+.divider-custom.divider-light .divider-custom-line {
+    background-color: #fff;
+    /* 
+        .divider-light: Variante clara para fondos oscuros
+    */
+    border-color: #fff !important;
+}
+
+.divider-custom.divider-light .divider-custom-icon {
+    color: #fff;
+}
+
+/* 
+    ============================================
+    6. SECCIONES DE PÁGINA
+    ============================================
+*/
+
+.page-section {
+    padding: var(--section-padding);
+    /* 
+        padding: Usa la variable definida arriba
+    */
+}
+
+.page-section-heading {
+    font-size: 2.25rem;
+    /* 
+        font-size: Tamaño de títulos de sección
+        2.25rem = 36px
+    */
+    font-weight: 700;
+    line-height: 2rem;
+}
+
+/* 
+    ============================================
+    7. PORTFOLIO
+    ============================================
+    Grid de proyectos con efecto hover
+*/
+
+.portfolio {
+    margin-bottom: -50px;
+    /* 
+        margin-bottom: Negativo para compensar el espacio de las captions
+    */
+}
+
+.portfolio .portfolio-item {
+    cursor: pointer;
+    /* 
+        cursor: pointer - Cursor de mano
+    */
+    position: relative;
+    display: block;
+    max-width: 25rem;
+    /* 
+        max-width: Ancho máximo del item
+    */
+    margin-bottom: 30px;
+    overflow: hidden;
+    /* 
+        overflow: hidden - Oculta contenido que se desborde
+    */
+    border-radius: 0.5rem;
+    /* 
+        border-radius: Bordes redondeados
+    */
+}
+
+.portfolio .portfolio-item .portfolio-link {
+    position: relative;
+    display: block;
+    margin: 0 auto;
+}
+
+.portfolio .portfolio-item .portfolio-link .portfolio-hover {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 188, 156, 0.9);
+    /* 
+        rgba(26, 188, 156, 0.9): Color primario con 90% de opacidad
+        Crea un overlay semitransparente
+    */
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    opacity: 0;
+    /* 
+        opacity: 0 - Inicialmente invisible
+    */
+    transition: all ease-in-out 0.3s;
+    /* 
+        transition: Animación suave al aparecer
+    */
+}
+
+.portfolio .portfolio-item .portfolio-link .portfolio-hover .portfolio-hover-content {
+    font-size: 1.25rem;
+    color: white;
+}
+
+.portfolio .portfolio-item .portfolio-link:hover .portfolio-hover {
+    opacity: 1;
+    /* 
+        :hover - Aparece al pasar el mouse
+    */
+}
+
+.portfolio .portfolio-item .portfolio-caption {
+    padding: 1.5rem;
+    text-align: center;
+    background-color: #fff;
+}
+
+.portfolio .portfolio-item .portfolio-caption .portfolio-caption-heading {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0;
+    color: var(--bs-secondary);
+}
+
+.portfolio .portfolio-item .portfolio-caption .portfolio-caption-subheading {
+    font-style: italic;
+    /* 
+        font-style: italic - Texto en cursiva
+    */
+    font-family: "Droid Serif", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #6c757d;
+}
+
+/* 
+    ============================================
+    8. SECCIÓN "SOBRE MÍ"
+    ============================================
+*/
+
+.lead {
+    font-size: 1.25rem;
+    font-weight: 400;
+}
+
+/* 
+    ============================================
+    9. FORMULARIO DE CONTACTO
+    ============================================
+*/
+
+.form-floating > label {
+    padding: 1rem 0.75rem;
+    /* 
+        padding: Espacio interno del label flotante
+    */
+}
+
+.form-control {
+    font-size: 1.25rem;
+    /* 
+        font-size: Tamaño de fuente del input
+    */
+    padding: 1rem 0.75rem;
+}
+
+.form-control:focus {
+    border-color: var(--bs-primary);
+    /* 
+        :focus - Borde primario al tener foco
+    */
+    box-shadow: 0 0 0 0.25rem rgba(26, 188, 156, 0.25);
+    /* 
+        box-shadow: Sombra con color primario
+        Crea un "ring" de foco
+    */
+}
+
+/* 
+    Validación HTML5
+    Bootstrap aplica estilos automáticamente con :valid e :invalid
+*/
+.form-control:valid {
+    border-color: #198754;
+    /* 
+        :valid - Campo válido (verde)
+    */
+}
+
+.form-control:invalid:not(:placeholder-shown) {
+    border-color: #dc3545;
+    /* 
+        :invalid - Campo inválido (rojo)
+        :not(:placeholder-shown): Solo si tiene contenido
+    */
+}
+
+/* 
+    ============================================
+    10. FOOTER
+    ============================================
+*/
+
+.footer {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+    background-color: var(--color-dark);
+    /* 
+        background-color: Fondo oscuro
+    */
+    color: #fff;
+}
+
+.footer .lead {
+    font-size: 1rem;
+    /* 
+        font-size: Tamaño más pequeño para el footer
+    */
+}
+
+.btn-social {
+    border-radius: 100%;
+    /* 
+        border-radius: 100% - Botón circular
+    */
+    display: inline-flex;
+    width: 3.25rem;
+    height: 3.25rem;
+    font-size: 1.25rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.copyright {
+    background-color: var(--color-dark);
+    /* 
+        background-color: Mismo color que el footer
+    */
+}
+
+/* 
+    ============================================
+    11. MODALES DEL PORTFOLIO
+    ============================================
+*/
+
+.portfolio-modal .portfolio-modal-title {
+    font-size: 2.25rem;
+    line-height: 2rem;
+}
+
+.portfolio-modal .close-button {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1;
+    /* 
+        z-index: 1 - Asegura que esté sobre otros elementos
+    */
+}
+
+.portfolio-modal .close-button i {
+    margin-top: 0.125rem;
+}
+
+/* 
+    ============================================
+    12. UTILIDADES ADICIONALES
+    ============================================
+*/
+
+/* 
+    Botón extra grande
+*/
+.btn-xl {
+    padding: 1rem 1.75rem;
+    font-size: 1.25rem;
+}
+
+/* 
+    Scroll to top button
+*/
+.scroll-to-top {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    display: none;
+    width: 3.5rem;
+    height: 3.5rem;
+    text-align: center;
+    color: #fff;
+    background: rgba(26, 188, 156, 0.5);
+    line-height: 3.5rem;
+    border-radius: 50%;
+    /* 
+        border-radius: 50% - Botón circular
+    */
+    z-index: 999;
+    /* 
+        z-index: 999 - Muy alto para estar sobre todo
+    */
+}
+
+.scroll-to-top:focus,
+.scroll-to-top:hover {
+    color: white;
+}
+
+.scroll-to-top:hover {
+    background: var(--bs-primary);
+    /* 
+        :hover - Fondo primario al pasar el mouse
+    */
+}
+
+.scroll-to-top i {
+    font-weight: 800;
+}
+
+/* 
+    ============================================
+    13. RESPONSIVE - MEDIA QUERIES
+    ============================================
+    Ajustes para diferentes tamaños de pantalla
+*/
+
+/* 
+    Tablets y pantallas medianas
+*/
+@media (min-width: 768px) {
+    .masthead {
+        padding-top: calc(6rem + 104px);
+        /* 
+            padding-top: Más espacio en tablets
+        */
+        padding-bottom: 6rem;
+    }
+    
+    .masthead-heading {
+        font-size: 3.5rem;
+        /* 
+            font-size: Título más grande en tablets
+        */
+        line-height: 3.5rem;
+    }
+    
+    .masthead-subheading {
+        font-size: 1.5rem;
+    }
+    
+    .page-section-heading {
+        font-size: 3rem;
+        line-height: 2.5rem;
+    }
+}
+
+/* 
+    Pantallas grandes
+*/
+@media (min-width: 992px) {
+    .masthead {
+        padding-top: calc(6rem + 104px);
+        padding-bottom: 6rem;
+    }
+    
+    .masthead-heading {
+        font-size: 4rem;
+        /* 
+            font-size: Título aún más grande en desktop
+        */
+        line-height: 3.5rem;
+    }
+    
+    .masthead-subheading {
+        font-size: 1.75rem;
+    }
+    
+    .page-section-heading {
+        font-size: 3rem;
+        line-height: 2.5rem;
+    }
+    
+    .scroll-to-top {
+        display: block;
+        /* 
+            display: block - Muestra el botón en desktop
+        */
+    }
+}
+
+/* 
+    ============================================
+    14. AJUSTES FINOS
+    ============================================
+*/
+
+/* 
+    Asegurar que las imágenes sean responsive
+*/
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 
+    Mejorar la legibilidad del texto
+*/
+p {
+    margin-bottom: 1rem;
+}
+
+/* 
+    Espaciado consistente en listas
+*/
+ul, ol {
+    margin-bottom: 1rem;
+}
+
+/* 
+    ============================================
+    NOTAS FINALES
+    ============================================
+    
+    Este CSS personaliza el template Freelancer de Bootstrap 5.
+    
+    Puntos clave:
+    1. Variables CSS permiten cambiar colores fácilmente
+    2. Los estilos se cargan después de Bootstrap para sobrescribir
+    3. Media queries hacen el diseño responsive
+    4. Transiciones y hover effects mejoran la UX
+    5. Todo está documentado para facilitar el mantenimiento
+    
+    Para personalizar:
+    - Cambia las variables en :root
+    - Modifica colores, fuentes y espaciados
+    - Ajusta los media queries según tus necesidades
+*/
+

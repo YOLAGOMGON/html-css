@@ -1,0 +1,564 @@
+/* 
+    ARCHIVO: responsivestilos.css
+    DESCRIPCIÓN: Estilos para la lección de Diseño Responsive (03-responsive.html)
+    
+    CONCEPTOS QUE APRENDERÁS:
+    - Media Queries (@media)
+    - Unidades relativas (%, em, rem, vw, vh)
+    - max-width y min-width
+    - Diseño responsive con Grid y Flexbox
+    - Imágenes responsive
+    - Breakpoints comunes
+*/
+
+/* 
+    RESET BÁSICO
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 
+    ESTILOS GENERALES
+*/
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+/* 
+    HEADER
+*/
+header {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 30px;
+    border-radius: 8px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+header nav {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    /* 
+        flex-wrap: wrap - Los enlaces se envuelven en pantallas pequeñas
+    */
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+header nav a:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 
+    MAIN
+*/
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 
+    SECTION
+*/
+section {
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+section h2 {
+    color: #4facfe;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+
+/* 
+    EJEMPLO 1: MEDIA QUERIES BÁSICAS
+    El texto y las cajas cambian según el tamaño de pantalla
+*/
+.mensaje-responsive {
+    padding: 20px;
+    background-color: #e3f2fd;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 1.2em;
+    text-align: center;
+    color: #1976d2;
+    /* 
+        Estilos por defecto (pantallas grandes)
+    */
+}
+
+.cajas-responsive {
+    display: flex;
+    gap: 15px;
+}
+
+.caja {
+    flex: 1;
+    padding: 30px;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* 
+    EJEMPLO 2: UNIDADES RELATIVAS
+    Diferentes unidades de medida
+*/
+.unidades-demo {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.unidad-porcentaje {
+    width: 50%;
+    /* 
+        width: 50% - 50% del ancho del contenedor padre
+        Se adapta automáticamente al tamaño del contenedor
+    */
+    padding: 20px;
+    background-color: #4facfe;
+    color: white;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.unidad-em {
+    font-size: 2em;
+    /* 
+        font-size: 2em - 2 veces el tamaño de fuente del elemento padre
+        Si el padre tiene 16px, esto será 32px
+    */
+    padding: 1em;
+    /* 
+        padding: 1em - 1 vez el tamaño de fuente del elemento
+        Si font-size es 32px, padding será 32px
+    */
+    background-color: #00f2fe;
+    color: white;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.unidad-rem {
+    font-size: 2rem;
+    /* 
+        font-size: 2rem - 2 veces el tamaño de fuente del elemento raíz (html)
+        No se ve afectado por el tamaño de fuente del padre
+        Si html tiene 16px, esto será 32px siempre
+    */
+    padding: 1rem;
+    background-color: #2196f3;
+    color: white;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.unidad-vw {
+    width: 50vw;
+    /* 
+        width: 50vw - 50% del ancho de la ventana (viewport width)
+        vw = viewport width (1vw = 1% del ancho de la ventana)
+        vh = viewport height (1vh = 1% del alto de la ventana)
+    */
+    padding: 20px;
+    background-color: #03a9f4;
+    color: white;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* 
+    EJEMPLO 3: GRID RESPONSIVE
+    Grid que cambia el número de columnas según el tamaño
+*/
+.grid-responsive {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 
+        Por defecto: 3 columnas en pantallas grandes
+    */
+    gap: 15px;
+}
+
+.grid-responsive .item {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* 
+    EJEMPLO 4: FLEXBOX RESPONSIVE
+    Flexbox que cambia de dirección
+*/
+.flex-responsive {
+    display: flex;
+    gap: 15px;
+    /* 
+        Por defecto: fila horizontal
+    */
+}
+
+.flex-responsive .item {
+    flex: 1;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* 
+    EJEMPLO 5: IMÁGENES RESPONSIVE
+    Imágenes que se adaptan al contenedor
+*/
+.imagen-container {
+    width: 100%;
+    /* 
+        width: 100% - Ocupa todo el ancho del contenedor
+    */
+}
+
+.imagen-container img {
+    width: 100%;
+    /* 
+        width: 100% - La imagen ocupa todo el ancho del contenedor
+    */
+    height: auto;
+    /* 
+        height: auto - Mantiene la proporción de la imagen
+        Evita que la imagen se deforme
+    */
+    max-width: 100%;
+    /* 
+        max-width: 100% - La imagen nunca será más grande que su contenedor
+        Importante para evitar desbordamiento
+    */
+    border-radius: 8px;
+    display: block;
+    /* 
+        display: block - Elimina el espacio inferior que tienen las imágenes inline
+    */
+}
+
+/* 
+    EJEMPLO 6: CONTENEDOR CON MAX-WIDTH
+    Limita el ancho para mejor legibilidad
+*/
+.contenedor-max-width {
+    max-width: 800px;
+    /* 
+        max-width: 800px - Ancho máximo de 800px
+        En pantallas más pequeñas, ocupará todo el ancho disponible
+    */
+    margin: 0 auto;
+    /* 
+        margin: 0 auto - Centra el contenedor horizontalmente
+    */
+    padding: 30px;
+    background-color: #e3f2fd;
+    border-radius: 8px;
+    line-height: 1.8;
+}
+
+/* 
+    EJEMPLO 7: MENÚ RESPONSIVE
+    Menú que se adapta al tamaño de pantalla
+*/
+.menu-responsive {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    /* 
+        flex-wrap: wrap - Los elementos se envuelven en pantallas pequeñas
+    */
+}
+
+.menu-responsive a {
+    flex: 1;
+    /* 
+        flex: 1 - Cada enlace ocupa espacio igual
+    */
+    min-width: 120px;
+    /* 
+        min-width: 120px - Ancho mínimo antes de envolverse
+    */
+    padding: 15px;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+
+.menu-responsive a:hover {
+    transform: translateY(-3px);
+}
+
+/* 
+    EJEMPLO 8: TARJETAS RESPONSIVE
+    Tarjetas que se adaptan al espacio
+*/
+.tarjetas-responsive {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 
+        Por defecto: 3 columnas
+    */
+    gap: 20px;
+}
+
+.tarjeta {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+}
+
+.tarjeta h3 {
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+/* 
+    SECCIÓN DE RESUMEN
+*/
+.resumen {
+    background-color: #f8f9fa;
+}
+
+.resumen ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.resumen li {
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: white;
+    border-left: 4px solid #4facfe;
+    border-radius: 4px;
+}
+
+.resumen strong {
+    color: #4facfe;
+}
+
+/* 
+    FOOTER
+*/
+footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 8px;
+}
+
+/* 
+    ============================================
+    MEDIA QUERIES - BREAKPOINTS RESPONSIVE
+    ============================================
+    
+    Los breakpoints comunes son:
+    - 320px: Móviles pequeños
+    - 480px: Móviles grandes
+    - 768px: Tablets
+    - 1024px: Pantallas pequeñas
+    - 1200px: Pantallas grandes
+*/
+
+/* 
+    TABLETS Y PANTALLAS MEDIANAS (máximo 1024px)
+*/
+@media (max-width: 1024px) {
+    /* 
+        @media (max-width: 1024px): Aplica estos estilos cuando
+        el ancho de la pantalla es máximo 1024px
+    */
+    
+    .grid-responsive {
+        grid-template-columns: repeat(2, 1fr);
+        /* 
+            En tablets: 2 columnas en lugar de 3
+        */
+    }
+    
+    .tarjetas-responsive {
+        grid-template-columns: repeat(2, 1fr);
+        /* 
+            En tablets: 2 columnas
+        */
+    }
+}
+
+/* 
+    TABLETS PEQUEÑAS (máximo 768px)
+*/
+@media (max-width: 768px) {
+    /* 
+        Breakpoint común para tablets en modo vertical
+    */
+    
+    body {
+        padding: 10px;
+        /* 
+            Menos padding en pantallas pequeñas
+        */
+    }
+    
+    header h1 {
+        font-size: 2em;
+        /* 
+            Título más pequeño en tablets
+        */
+    }
+    
+    .mensaje-responsive {
+        font-size: 1em;
+        background-color: #ffebee;
+        color: #c62828;
+        /* 
+            Cambia el color del mensaje en tablets
+        */
+    }
+    
+    .cajas-responsive {
+        flex-direction: column;
+        /* 
+            Las cajas se apilan verticalmente
+        */
+    }
+    
+    .grid-responsive {
+        grid-template-columns: 1fr;
+        /* 
+            Una sola columna en tablets pequeñas
+        */
+    }
+    
+    .flex-responsive {
+        flex-direction: column;
+        /* 
+            Flexbox en columna en tablets
+        */
+    }
+    
+    .tarjetas-responsive {
+        grid-template-columns: 1fr;
+        /* 
+            Una sola columna para las tarjetas
+        */
+    }
+    
+    .menu-responsive a {
+        min-width: 100%;
+        /* 
+            Cada enlace ocupa todo el ancho
+        */
+    }
+}
+
+/* 
+    MÓVILES (máximo 480px)
+*/
+@media (max-width: 480px) {
+    /* 
+        Breakpoint para móviles
+    */
+    
+    header h1 {
+        font-size: 1.5em;
+        /* 
+            Título aún más pequeño en móviles
+        */
+    }
+    
+    section {
+        padding: 15px;
+        /* 
+            Menos padding en móviles
+        */
+    }
+    
+    section h2 {
+        font-size: 1.3em;
+        /* 
+            Subtítulos más pequeños
+        */
+    }
+    
+    .unidad-vw {
+        width: 100%;
+        /* 
+            En móviles, mejor usar 100% que vw
+        */
+    }
+    
+    .contenedor-max-width {
+        padding: 15px;
+        /* 
+            Menos padding en móviles
+        */
+    }
+}
+
+/* 
+    PANTALLAS MUY GRANDES (mínimo 1400px)
+*/
+@media (min-width: 1400px) {
+    /* 
+        @media (min-width: 1400px): Aplica estos estilos cuando
+        el ancho es mínimo 1400px
+    */
+    
+    main {
+        max-width: 1400px;
+        /* 
+            Limita el ancho máximo en pantallas muy grandes
+            para mejor legibilidad
+        */
+    }
+}
+

@@ -1,0 +1,329 @@
+/* 
+    ARCHIVO: bootstrapestilos.css
+    DESCRIPCIÓN: Estilos personalizados adicionales para Bootstrap (09-bootstrap.html)
+    
+    NOTA: Este archivo complementa Bootstrap, no lo reemplaza.
+    Bootstrap ya proporciona todos los estilos base, aquí puedes
+    agregar personalizaciones específicas.
+    
+    CONCEPTOS QUE APRENDERÁS:
+    - Cómo personalizar Bootstrap
+    - Variables CSS de Bootstrap
+    - Estilos adicionales
+    - Override de estilos de Bootstrap
+*/
+
+/* 
+    PERSONALIZACIÓN DE VARIABLES DE BOOTSTRAP
+    Bootstrap 5 permite personalizar variables CSS
+*/
+:root {
+    /* 
+        :root - Selector para variables CSS globales
+        Puedes sobrescribir variables de Bootstrap aquí
+    */
+    --bs-primary: #0d6efd;
+    /* 
+        --bs-primary: Variable de color primario de Bootstrap
+        Puedes cambiarla para personalizar el tema
+    */
+}
+
+/* 
+    ESTILOS PERSONALIZADOS ADICIONALES
+    Complementan los estilos de Bootstrap
+*/
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* 
+        Fuente personalizada (Bootstrap tiene su propia fuente por defecto)
+    */
+}
+
+/* 
+    MEJORAS PARA CARDS
+*/
+.card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    /* 
+        transition: Animación suave
+    */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    /* 
+        transform: Se mueve hacia arriba al pasar el mouse
+    */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    /* 
+        box-shadow: Sombra más pronunciada
+    */
+}
+
+/* 
+    MEJORAS PARA BOTONES
+*/
+.btn {
+    transition: all 0.3s;
+    /* 
+        transition: all 0.3s - Transición para todas las propiedades
+    */
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    /* 
+        Efecto de elevación al pasar el mouse
+    */
+}
+
+/* 
+    MEJORAS PARA NAVBAR
+*/
+.navbar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    /* 
+        box-shadow: Sombra sutil para el navbar
+    */
+}
+
+/* 
+    MEJORAS PARA ALERTAS
+*/
+.alert {
+    border-left: 4px solid;
+    /* 
+        border-left: Borde izquierdo de 4px
+        Bootstrap aplica el color automáticamente según el tipo de alerta
+    */
+}
+
+.alert-primary {
+    border-left-color: #0d6efd;
+}
+
+.alert-success {
+    border-left-color: #198754;
+}
+
+.alert-danger {
+    border-left-color: #dc3545;
+}
+
+.alert-warning {
+    border-left-color: #ffc107;
+}
+
+/* 
+    MEJORAS PARA FORMULARIOS
+*/
+.form-control:focus {
+    border-color: #0d6efd;
+    /* 
+        border-color: Color del borde al tener foco
+    */
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    /* 
+        box-shadow: Sombra al tener foco (ring de Bootstrap)
+    */
+}
+
+/* 
+    MEJORAS PARA BADGES
+*/
+.badge {
+    padding: 0.5em 0.75em;
+    /* 
+        padding: Espaciado interno personalizado
+    */
+    font-weight: 500;
+    /* 
+        font-weight: Peso de la fuente
+    */
+}
+
+/* 
+    ESTILOS PARA EJEMPLOS
+*/
+section {
+    margin-bottom: 2rem;
+    /* 
+        margin-bottom: Espacio entre secciones
+    */
+}
+
+section h2 {
+    color: #333;
+    /* 
+        color: Color del texto
+    */
+    border-bottom: 2px solid #0d6efd;
+    /* 
+        border-bottom: Línea inferior azul
+    */
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* 
+    MEJORAS PARA GRID
+*/
+.row {
+    margin-bottom: 1rem;
+    /* 
+        margin-bottom: Espacio entre filas
+    */
+}
+
+/* 
+    ANIMACIONES PERSONALIZADAS
+*/
+@keyframes fadeIn {
+    /* 
+        @keyframes: Define una animación
+    */
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeIn 0.5s ease-in;
+    /* 
+        animation: Aplica la animación al cargar
+    */
+}
+
+/* 
+    UTILIDADES ADICIONALES
+*/
+.shadow-custom {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    /* 
+        Clase personalizada para sombras
+    */
+}
+
+.border-custom {
+    border: 2px solid #0d6efd;
+    /* 
+        Clase personalizada para bordes
+    */
+}
+
+/* 
+    RESPONSIVE ADICIONAL
+*/
+@media (max-width: 768px) {
+    /* 
+        @media: Estilos para pantallas pequeñas
+    */
+    .card {
+        margin-bottom: 1rem;
+    }
+    
+    section h2 {
+        font-size: 1.5rem;
+        /* 
+            font-size: Tamaño de fuente más pequeño en móviles
+        */
+    }
+}
+
+/* 
+    MEJORAS PARA LISTAS DE GRUPO
+*/
+.list-group-item {
+    transition: background-color 0.3s;
+    /* 
+        transition: Transición suave para el fondo
+    */
+}
+
+.list-group-item:hover {
+    background-color: #f8f9fa;
+    /* 
+        background-color: Fondo gris claro al pasar el mouse
+    */
+}
+
+/* 
+    MEJORAS PARA NAVBAR BRAND
+*/
+.navbar-brand {
+    font-weight: bold;
+    /* 
+        font-weight: bold - Texto en negrita
+    */
+    font-size: 1.25rem;
+}
+
+/* 
+    PERSONALIZACIÓN DE CONTAINER
+*/
+.container {
+    max-width: 1200px;
+    /* 
+        max-width: Ancho máximo del contenedor
+        Bootstrap ya tiene esto, pero puedes ajustarlo
+    */
+}
+
+/* 
+    ESTILOS PARA FOOTER
+*/
+footer {
+    margin-top: 3rem;
+    /* 
+        margin-top: Espacio superior
+    */
+}
+
+/* 
+    MEJORAS PARA IMÁGENES EN CARDS
+*/
+.card-img-top {
+    transition: transform 0.3s;
+    /* 
+        transition: Animación para la imagen
+    */
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.05);
+    /* 
+        transform: scale(1.05) - Aumenta la imagen 5% al pasar el mouse
+    */
+}
+
+/* 
+    UTILIDADES DE ESPACIADO PERSONALIZADAS
+*/
+.mb-custom {
+    margin-bottom: 3rem;
+    /* 
+        margin-bottom: Espacio inferior personalizado
+    */
+}
+
+.p-custom {
+    padding: 2rem;
+    /* 
+        padding: Espaciado personalizado
+    */
+}
+
+/* 
+    NOTA IMPORTANTE:
+    - Bootstrap ya incluye todos los estilos necesarios
+    - Este archivo es opcional y solo para personalizaciones
+    - Puedes sobrescribir estilos de Bootstrap aquí
+    - Siempre carga Bootstrap antes de este archivo
+*/
+
